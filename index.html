@@ -3,164 +3,845 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>智能画像</title>
+<title>病人详细资料-测试会员卡</title>
 <style>
-*{box-sizing:border-box}html{font-size:clamp(12px,1.105vw,20px)}body{margin:0;color:#292929;background:#fff;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #1890ff;outline-offset:3px}.topbar{height:3.1rem;padding:0 1.45rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd;font-size:1.14rem;color:#111}.close{border:0;border-radius:50%;width:1.45rem;height:1.45rem;background:#eee;color:#777;line-height:1;font-size:1.3rem;padding:0}.page{padding:0 1.72rem;position:relative;min-height:calc(100vh - 3.1rem)}.watermarks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}.watermark{color:rgba(0,0,0,.026);font-weight:bold;white-space:nowrap;transform:rotate(-15deg);font-size:1.15rem;line-height:1.5;padding-top:.1rem;margin-left:-1rem}.content{position:relative;z-index:1}.breadcrumb{display:flex;align-items:center;gap:.65rem;height:3.6rem;font-size:1.23rem;font-weight:600;color:#909090}.breadcrumb b{color:#252525}.customer-title{display:flex;align-items:center;gap:.92rem;margin-top:.36rem;height:2.6rem}.customer-title h1{font-size:1.1rem;color:#087c91;margin:0}.small-button{border:1px solid #91d5ff;background:#e6f7ff;color:#1890ff;padding:.19rem .52rem;border-radius:2px;font-size:1rem;font-weight:600}.small-button.teal{background:#e6fffb;border-color:#87e8de;color:#009fa3}.info-grid{display:grid;grid-template-columns:repeat(4,1fr) 1.06fr;column-gap:1.3rem;row-gap:1.5rem;margin:1.2rem 0 2.15rem;line-height:1.3;font-size:1rem}.field{white-space:nowrap;display:flex;align-items:center;gap:.4rem}.link{border:0;background:none;color:#1890ff;padding:0 .1rem;text-decoration:none}.copy{position:relative;width:.65rem;height:.78rem;border:1px solid #1890ff;background:#fff;margin-left:.2rem}.copy:after{content:"";position:absolute;inset:-.2rem -.16rem .1rem .1rem;border-top:1px solid #1890ff;border-right:1px solid #1890ff}.nav-row{display:flex;align-items:center;border-bottom:1px solid #eee;gap:1.45rem;min-height:2.9rem}.tabs{display:flex;justify-content:space-between;align-items:stretch;gap:1.4rem;flex:1;min-width:0}.tab{position:relative;border:0;padding:0 0 1rem;white-space:nowrap;background:none;color:#262626;font-size:1rem}.tab.active{color:#1890ff}.tab.active:after{content:"";position:absolute;height:2px;bottom:-1px;left:0;right:0;background:#1890ff}.primary{background:#1890ff;border:1px solid #1890ff;color:#fff;border-radius:2px;min-height:2.32rem;padding:.42rem 1.1rem;white-space:nowrap;box-shadow:0 2px 0 #00000006}.primary:hover{background:#40a9ff;border-color:#40a9ff}.todo{margin-left:auto;margin-bottom:.43rem}.workspace{display:grid;grid-template-columns:12.3rem minmax(0,1fr);gap:1.75rem}.timeline{padding-top:3.65rem}.record{width:100%;display:block;border:0;border-right:2px solid transparent;background:none;text-align:left;padding:.45rem 1rem .65rem 1.75rem;margin-bottom:1.9rem;line-height:1.6;color:#292929;white-space:nowrap}.record.active{color:#1890ff;border-right-color:#1890ff}.questionnaire{min-width:0}.add-row{height:3.5rem;display:flex;justify-content:flex-end;align-items:center;padding-right:.7rem}.form-tabs{border-bottom:1px solid #eee;height:2.85rem;display:flex;align-items:flex-end}.form-tab{position:relative;background:white;border:1px solid #eee;border-bottom-color:white;border-radius:2px 2px 0 0;padding:.75rem 1.15rem .78rem;color:#1890ff;margin-bottom:-1px}.checked{position:absolute;right:.15rem;top:.1rem;color:#999;font-size:1rem;border:1px solid #aaa;border-radius:50%;background:#ddd;width:.95rem;height:.95rem;line-height:.82rem;text-align:center}.actions{display:flex;justify-content:flex-end;gap:.55rem;padding:1.15rem 2.85rem .7rem 0}.alert{border:1px solid #ffe58f;background:#fffbe6;border-radius:2px;min-height:2.85rem;display:flex;align-items:center;gap:.55rem;padding:.6rem 1.15rem}.alert-icon{background:#faad14;color:white;display:inline-flex;align-items:center;justify-content:center;width:1rem;height:1rem;border-radius:50%;font-size:1rem;flex-shrink:0}.fill{margin-top:.7rem;background:#fff;border:1px solid #d9d9d9;border-radius:2px;padding:.7rem 1.1rem;box-shadow:0 2px 0 #00000004;font-size:1.13rem}.fill span{padding-left:.55rem;font-size:1.35rem}.empty{padding:4rem;text-align:center;color:#999;border-bottom:1px solid #eee}.toast{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);background:#fff;padding:.7rem 1.3rem;box-shadow:0 4px 18px #0002;border-radius:4px;z-index:10;display:none}.toast.show{display:block}dialog{border:0;border-radius:5px;padding:0;min-width:25rem;box-shadow:0 10px 60px #0003}dialog::backdrop{background:#0006}.modal-head{padding:1rem 1.4rem;border-bottom:1px solid #eee;font-weight:600}.modal-body{padding:1.4rem;line-height:1.8}.modal-body label{display:block;margin-bottom:.8rem}.modal-body input,.modal-body select{border:1px solid #ddd;border-radius:3px;padding:.4rem .6rem;width:100%}.modal-foot{padding:.75rem 1.4rem;border-top:1px solid #eee;display:flex;justify-content:flex-end;gap:.7rem}.secondary{border:1px solid #ddd;background:white;border-radius:2px;padding:.4rem 1rem}.question-fields{max-width:35rem;margin-top:1rem;padding:1rem;border:1px solid #eee;background:#fff}.question-fields label{display:block;margin-bottom:.8rem}.question-fields input{border:1px solid #ddd;padding:.4rem;width:100%;margin-top:.4rem}.hidden{display:none!important}@media(max-width:1050px){body{min-width:1000px}.tabs{gap:1rem}.nav-row{gap:1rem}.actions{padding-right:0}.workspace{grid-template-columns:12.3rem minmax(0,1fr)}}@media print{.topbar,.customer-title button,.todo,.add-row,.actions,.watermarks{display:none}.page{padding:0}.nav-row{margin-top:1rem}}
-.tabs{gap:1rem}.nav-row{gap:1.1rem}.followup-view{padding:1.4rem 0;min-height:20rem}.followup-view h2{font-size:1.1rem;font-weight:500;margin:0 0 1.2rem}.followup-content{min-height:15rem;border:1px solid #eee;border-radius:2px;display:flex;align-items:center;justify-content:center;color:#999;background:#fff}
-body{min-width:112rem}.nav-row{flex-wrap:nowrap;gap:1.8rem}.tabs{flex:0 0 auto;justify-content:flex-start;gap:1.8rem;overflow:visible}.todo{flex-shrink:0;margin-left:auto;margin-bottom:.43rem}
+/* 配色/字号均按截图逐像素校准（2x Retina 测量值 ÷2）：
+   主蓝 #448ef7 · 导航青蓝 #377e9b · 正文 #262626 · 表头 #fafafa */
+*{box-sizing:border-box}
+body{margin:0;color:#262626;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;font-size:14px}
+button{font:inherit;cursor:pointer}
 
-.followup-view{padding:1rem 0 0;min-height:0}
-.followup-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:max(26rem,calc(100dvh - 20.5rem));border:1px solid #e5e7eb;background:#fff;overflow:hidden}
-.followup-pane{min-width:0;min-height:0;overflow-y:scroll;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior-x:auto;overscroll-behavior-y:contain;scrollbar-width:auto;scrollbar-color:#b9c2cd #f3f5f7}
-.followup-pane::-webkit-scrollbar{width:10px}.followup-pane::-webkit-scrollbar-track{background:#f3f5f7}.followup-pane::-webkit-scrollbar-thumb{background:#b9c2cd;border:2px solid #f3f5f7;border-radius:8px}
-.archive-pane{padding:0 1rem 1.2rem;background:#f7f9fc;border-right:1px solid #dce1e8}
-.archive-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;color:#303741}
-.archive-heading strong{font-size:1.05rem}.archive-heading>span{font-size:1rem;color:#7b8492}.archive-divider{margin:0 .7rem;color:#d0d5dc}
-.archive-card{background:#fff;border:1px solid #e8ecf1;border-radius:4px;margin-bottom:.85rem;padding:1rem}
-.archive-card h3{font-size:1rem;font-weight:600;margin:0 0 .9rem;color:#303741}
-.archive-chart{position:relative;height:9rem;border-bottom:1px solid #dfe5ed;border-left:1px solid #dfe5ed;margin:.7rem .8rem 1.2rem 1.1rem;background:repeating-linear-gradient(to top,transparent 0,transparent calc(33.333% - 1px),#f0f3f7 calc(33.333% - 1px),#f0f3f7 33.333%)}
-.chart-unit{position:absolute;left:0;top:-.3rem;color:#8b95a3;font-size:1rem;background:#fff}.chart-axis{position:absolute;right:0;bottom:-1.2rem;color:#8b95a3;font-size:1rem}.chart-empty{height:100%;display:flex;align-items:center;justify-content:center;color:#a5adb8;font-size:1rem}
-.target-weight{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:#f5f9ff;border-radius:3px;color:#687587;font-size:1rem}.target-weight strong{color:#1890ff;font-size:1.5rem;font-weight:500}.target-weight small{color:#8492a3;font-size:1rem}
-.archive-table{width:100%;border-collapse:collapse;font-size:1rem;text-align:left}.archive-table th{background:#f7f9fc;color:#768191;font-weight:400;padding:.65rem .7rem;border-bottom:1px solid #e8ecf1}.archive-table .table-empty{text-align:center;padding:1.4rem .7rem;color:#a0a8b4}.archive-table-wrap{overflow-x:auto}
-.archive-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:1rem}.archive-facts div{display:flex;flex-direction:column;gap:.6rem}.archive-facts span{color:#84909f}.archive-facts b{font-weight:400;color:#596676}
-.archive-note{font-size:1rem;color:#929ba7;line-height:1.6;margin:-.3rem 0 1rem}.visit-first{display:flex;align-items:center;gap:.8rem;font-size:1rem;color:#929ba7;padding:.75rem;background:#fafcff;margin-bottom:.65rem;border:1px solid #edf2f8}.first-tag{background:#e6f7ff;color:#1890ff;border:1px solid #bae7ff;border-radius:2px;font-size:1rem;padding:.1rem .45rem}
-.assistant-pane{background:#fff}.assistant-canvas{min-height:100%}
-.weight-card-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.9rem}.weight-card-heading h3{margin:0}.weight-target-inline{font-size:1rem;color:#768191;white-space:nowrap}.weight-target-inline strong{font-weight:500;color:#1890ff}
-.assistant-pane{background:#f7f9fc}.assistant-canvas{padding:1rem}.followup-detail-card{margin-bottom:1rem}.followup-detail-card h3{padding-bottom:.85rem;border-bottom:1px solid #edf0f4}.detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-size:1rem}.detail-meta>div{display:flex;gap:.8rem;align-items:center}.detail-meta span{color:#84909f}.detail-meta b{font-weight:400;color:#596676}.detail-empty{display:flex;justify-content:center;align-items:center;min-height:10rem;color:#a0a8b4;font-size:1rem}
-.trajectory-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.2rem 0 .6rem}.simulation-label{font-size:1rem;color:#9aa5b3}.current-reading{display:flex;align-items:baseline;gap:.6rem;font-size:1rem;color:#687587}.current-reading strong{font-size:1.5rem;font-weight:800}.current-reading small{font-size:1rem;font-weight:600}.trajectory svg{display:block;width:100%;height:auto;font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
-.trajectory-legend{display:flex;gap:1rem;font-size:1rem}.weight-legend{color:#1890ff}.bmi-legend{color:#17a398}.trajectory-scroll{width:100%;overflow-x:scroll;overflow-y:hidden;scrollbar-color:#b9c2cd #f3f5f7;scrollbar-width:auto;padding-bottom:.25rem}.trajectory-scroll::-webkit-scrollbar{height:10px}.trajectory-scroll::-webkit-scrollbar-track{background:#f3f5f7;border-radius:6px}.trajectory-scroll::-webkit-scrollbar-thumb{background:#b9c2cd;border:2px solid #f3f5f7;border-radius:6px}.trajectory-scroll svg{width:1040px;min-width:1040px;height:268px}
-.weight-trajectory-card{padding:.7rem .8rem}.weight-trajectory-card .weight-card-heading{margin-bottom:.35rem}.weight-trajectory-card .trajectory-meta{margin:0 0 .2rem}.weight-trajectory-card .simulation-label,.weight-trajectory-card .trajectory-legend{font-size:1rem}.trajectory-chart-row{display:flex;width:852px;height:200px}.trajectory-scroll .trajectory-y-axis{position:sticky;left:0;z-index:1;flex:0 0 42px;width:42px;min-width:42px;height:200px;background:#fff}.trajectory-scroll .trajectory-plot{flex:0 0 810px;width:810px;min-width:810px;height:200px}
-.demo-disease-tag{font-size:1rem;font-weight:400;color:#8b95a3;margin-left:.65rem}.disease-medications td{padding:.75rem .7rem;border-bottom:1px solid #edf0f4;color:#596676;line-height:1.6;vertical-align:top}.disease-medications td:first-child{color:#303741;width:32%}.disease-medications td:nth-child(2){width:30%}.disease-medications tbody tr:last-child td{border-bottom:0}.disease-demo-note{font-size:1rem;color:#9aa5b3;margin:.65rem 0 0}
-.disease-medications td:first-child{width:25%}.disease-medications td:nth-child(2){width:47%}.medication-dose{font-size:1rem;color:#84909f;margin-left:.55rem;display:inline-block}
-.weight-heading-readings{display:flex;align-items:center;gap:1.1rem}.weight-heading-readings .weight-target-inline{font-size:1rem}
-.family-history td{padding:.75rem .7rem;border-bottom:1px solid #edf0f4;color:#596676;line-height:1.6;vertical-align:top}.family-history th:first-child{width:65%}.family-history tbody tr:last-child td{border-bottom:0}
-.prescription-history td{padding:.75rem .7rem;vertical-align:top;color:#596676;line-height:1.6}.prescription-history th:first-child{width:20%}.prescription-history th:nth-child(2){width:10%}.prescription-history th:nth-child(3){width:50%}.prescription-history th:nth-child(4),.prescription-history th:nth-child(5){white-space:nowrap}.prescription-detail{font-size:1rem;color:#84909f;margin-top:.3rem}
-.trajectory-chart-row{width:1562px}.trajectory-scroll .trajectory-plot{flex-basis:1520px;width:1520px;min-width:1520px}
-.trajectory-chart-row{width:1562px}.trajectory-scroll .trajectory-plot{flex-basis:1520px;width:1520px;min-width:1520px}
-.trajectory-chart-row{width:1562px}.trajectory-scroll .trajectory-plot{flex-basis:1520px;width:1520px;min-width:1520px}
-.medication-day-legend{display:flex;align-items:center;gap:1.2rem;margin:.45rem 0 0;font-size:1rem;color:#84909f}.medication-day-legend>span{display:inline-flex;align-items:center;gap:.35rem}.day-dot{display:inline-block;width:8px;height:8px;border:1.5px solid #f5b800;border-radius:50%;flex-shrink:0}.planned-day{background:#f5b800}.actual-day{background:#fff}
-.weight-title-with-legend{display:flex;align-items:center;gap:.9rem}.weight-title-with-legend .medication-day-legend{margin:0;gap:.8rem;white-space:nowrap}
+/* ===== 顶部导航 ===== */
+.topnav{display:flex;align-items:center;gap:44px;height:44px;padding:0 20px;background:#377e9b;color:#fff}
+.brand{font-size:20px;font-weight:700;white-space:nowrap}
+.brand .caret{font-size:12px;margin-left:6px;opacity:.9}
+.menu{display:flex;gap:44px;font-size:16px}
+.menu span{cursor:pointer}
+.menu .more{background:rgba(255,255,255,.16);border-radius:3px;padding:1px 12px}
+.topnav .right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.topnav .right .ic{cursor:pointer}
+.topnav .right .user{display:flex;align-items:center;gap:8px}
+.avatar{width:24px;height:24px;border-radius:50%;background:#9cc1d5;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 
-body{padding-bottom:18px}.page-horizontal-scroll{position:fixed;left:0;right:0;bottom:0;z-index:20;height:18px;overflow-x:scroll;overflow-y:hidden;background:#f1f3f5;scrollbar-color:#a9b3c0 #f1f3f5;scrollbar-width:auto}.page-horizontal-scroll>div{height:1px}.page-horizontal-scroll::-webkit-scrollbar{height:16px}.page-horizontal-scroll::-webkit-scrollbar-track{background:#f1f3f5}.page-horizontal-scroll::-webkit-scrollbar-thumb{background:#a9b3c0;border:3px solid #f1f3f5;border-radius:8px}@media print{.page-horizontal-scroll{display:none}body{padding-bottom:0}}
+/* ===== 文档页签条 ===== */
+.doctabs{display:flex;align-items:flex-end;gap:6px;padding:9px 16px 0;background:#fff}
+.dtab{padding:5px 16px;background:#fff;border:1px solid #e8e8e8;border-bottom:0;border-radius:4px 4px 0 0;color:#262626;font-size:13px}
+.dtab.active{background:#377e9b;border-color:#377e9b;color:#fff}
+.dtab i{font-style:normal;margin-left:10px;cursor:pointer;opacity:.85}
 
-.patient-switch{font-size:inherit;color:inherit;background:#fff;border:1px solid #d7e2f0;border-radius:3px;padding:.15rem .35rem;cursor:pointer;max-width:10rem}.imported-table td{padding:.7rem;border-bottom:1px solid #edf0f4;vertical-align:top;line-height:1.65;color:#596676;overflow-wrap:anywhere}.imported-table th{white-space:nowrap}.imported-table tr:last-child td{border-bottom:0}.import-note{font-size:1rem;line-height:1.7;color:#8b95a3;margin:.5rem 0 .8rem}.import-empty{color:#9aa5b3;padding:1.3rem .5rem;text-align:center;font-size:1rem}.import-current{font-size:1rem;font-weight:400;float:right;color:#84909f}.import-current b{color:#1890ff}.source-weight-chart{display:block;width:100%;height:195px}.archive-card h3 small{font-size:1rem;color:#9aa5b3;font-weight:400}.import-details{margin:.3rem 0;font-size:1rem}.import-details>summary{cursor:pointer;color:#4188cc;line-height:1.7;overflow-wrap:anywhere}.import-detail-body{padding:.6rem 0;color:#596676;line-height:1.8}.import-detail-body pre{white-space:pre-wrap;word-break:break-word;font-size:1rem;background:#f8fafc;padding:.6rem;margin:.2rem 0}.source-prose{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.8}.import-detail-body h4{margin:.5rem 0 .25rem;font-size:1rem}.chat-entry{border-bottom:1px solid #edf0f4;padding:.8rem 0}.chat-entry:last-child{border:0}.chat-meta{font-size:1rem;color:#9aa5b3;display:flex;justify-content:space-between;gap:.6rem;margin-bottom:.4rem}.chat-meta span{max-width:55%;overflow-wrap:anywhere}.followup-pane{scroll-behavior:auto}
-.trajectory-chart-row{width:852px}.trajectory-scroll .trajectory-plot{width:810px;min-width:810px;flex-basis:810px}
-.visit-records-table{table-layout:fixed;min-width:1050px;width:100%}.visit-records-table th:nth-child(1){width:125px}.visit-records-table th:nth-child(2),.visit-records-table th:nth-child(3){width:65px}.visit-records-table th:nth-child(4){width:135px}.visit-records-table th:nth-child(5){width:350px}.visit-records-table td{white-space:normal;overflow-wrap:anywhere}
-.department-tests th:first-child{width:23%}.department-tests th:nth-child(2){width:15%}.department-tests th:nth-child(3){width:47%}.department-tests .department-group td{background:#eef4fb;color:#52677f;font-weight:600;padding:.5rem .7rem;font-size:1rem}
-.test-time-matrix{width:100%;table-layout:fixed}.test-time-matrix th:first-child{width:35%}.test-time-matrix th:not(:first-child){width:32.5%;text-align:center}.test-time-matrix th small{display:block;margin-top:.2rem;font-size:1rem;font-weight:400;color:#9aa5b3}.test-time-matrix td:not(:first-child){text-align:center}.test-time-matrix .department-group td{text-align:left;background:#eef4fb;color:#52677f;font-weight:600;padding:.5rem .7rem}
-.test-time-scroll{overflow-x:scroll;overflow-y:hidden;width:100%;padding-bottom:.3rem;scrollbar-width:auto;scrollbar-color:#a9b3c0 #f1f3f5}.test-time-scroll::-webkit-scrollbar{height:12px}.test-time-scroll::-webkit-scrollbar-track{background:#f1f3f5;border-radius:6px}.test-time-scroll::-webkit-scrollbar-thumb{background:#a9b3c0;border:2px solid #f1f3f5;border-radius:6px}.test-time-scroll .test-time-matrix{min-width:1100px}
-.test-time-scroll .test-time-matrix{width:100%;min-width:620px;table-layout:fixed}.test-time-scroll .test-time-matrix th:first-child{width:30%}.test-time-scroll .test-time-matrix th:not(:first-child){width:35%}.test-time-scroll .test-time-matrix td,.test-time-scroll .test-time-matrix th{padding:.5rem .6rem}
-.questionnaire-info{table-layout:fixed}.questionnaire-info th:first-child{width:20%}.questionnaire-info th:nth-child(2){width:13%}.questionnaire-info th:nth-child(3){width:67%}.questionnaire-info td:first-child{font-size:1rem;white-space:nowrap}.questionnaire-conclusions{padding:0;margin:0;list-style:none}.questionnaire-conclusions li{margin:0 0 .4rem;line-height:1.7}.questionnaire-conclusions li:last-child{margin-bottom:0}
-.questionnaire-info th:first-child{width:26%}.questionnaire-info th:nth-child(2){width:12%}.questionnaire-info th:nth-child(3){width:62%}
-.trajectory-chart-row{width:1562px}.trajectory-scroll .trajectory-plot{width:1520px;min-width:1520px;flex-basis:1520px}
-.trajectory-chart-row{width:1122px;height:220px}.trajectory-scroll .trajectory-y-axis{height:220px}.trajectory-scroll .trajectory-plot{width:1080px;min-width:1080px;flex-basis:1080px;height:220px}
+/* ===== 页头 ===== */
+.pagebar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 12px;border-bottom:1px solid #f0f0f0}
+.pagebar .t{color:#262626;font-size:15px}
+.pagebar .x{width:20px;height:20px;border-radius:50%;background:#e8eaee;color:#98a1ad;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 
-body{font-size:1rem}.archive-table,.imported-table,.source-prose,.chat-meta,.prescription-detail,.medication-dose,.archive-facts,.archive-note,.detail-meta,.detail-empty,.archive-heading>span,.weight-target-inline,.weight-heading-readings .weight-target-inline,.medication-day-legend,.questionnaire-info td:first-child,.test-time-matrix th small,.import-details,.import-detail-body pre{font-size:1rem}
-.archive-card h3{font-size:1rem}.archive-table td,.archive-table th{line-height:1.7}.weight-card-heading,.weight-title-with-legend,.weight-heading-readings,.chat-meta{flex-wrap:wrap}.weight-card-heading{row-gap:.7rem}.weight-title-with-legend{gap:.8rem}.medication-day-legend{line-height:1.6}.day-dot{width:10px;height:10px}.questionnaire-info{min-width:780px}.questionnaire-info th:first-child{width:29%}.questionnaire-info th:nth-child(2){width:13%}.questionnaire-info th:nth-child(3){width:58%}.trajectory-chart-row{width:1140px;height:300px}.trajectory-scroll .trajectory-y-axis{width:60px;min-width:60px;flex-basis:60px;height:300px}.trajectory-scroll .trajectory-plot{height:300px}.trajectory-y-axis text,.trajectory-plot text{font-size:1rem}.archive-card{padding:1rem}.import-detail-body{line-height:1.8}
-.visit-records-table th:nth-child(1){width:150px}.visit-records-table th:nth-child(2){width:75px}.visit-records-table th:nth-child(3){width:160px}.visit-records-table th:nth-child(4){width:350px}.visit-records-table th:nth-child(5){width:350px}
-.first-visit-label{display:block;color:#1890ff;margin-top:.25rem;font-size:1rem}
-.channel-select{font:inherit;color:inherit;background:#fff;border:1px solid #d9e1eb;border-radius:3px;padding:.25rem .35rem;max-width:100%;min-width:6.8rem}.visit-records-table th:nth-child(2){width:150px}
-.current-history-table{table-layout:fixed}.current-history-table th:first-child{width:43%}.current-history-table th:nth-child(2){width:25%}.current-history-table th:nth-child(3){width:32%}.current-disease-name{font-weight:600;color:#303741;margin-bottom:.35rem}.current-disease-medication{line-height:1.7;color:#596676}
-.stage-summary-list{margin:0}.stage-summary-list>div{padding:.75rem 0;border-bottom:1px solid #edf0f4}.stage-summary-list>div:first-child{padding-top:0}.stage-summary-list>div:last-child{padding-bottom:0;border-bottom:0}.stage-summary-list dt{font-size:1rem;font-weight:600;color:#303741;margin-bottom:.4rem}.stage-summary-list dd{font-size:1rem;line-height:1.8;margin:0;color:#596676}
-.stage-summary-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem 1.2rem}.stage-summary-list>div,.stage-summary-list>div:first-child,.stage-summary-list>div:last-child{padding:.65rem .8rem;border:0;background:#f7f9fc;border-radius:3px;min-width:0}.stage-summary-list dt{margin-bottom:.3rem;color:#84909f;font-weight:400}.stage-summary-list dd{line-height:1.65;overflow-wrap:anywhere}.stage-summary-list>div:nth-child(-n+2) dd{color:#303741;font-weight:600}
+.page{position:relative;min-height:calc(100vh - 122px);padding:0 20px 300px;overflow-x:hidden}
 
-.lab-card-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.9rem}.lab-card-heading h3{margin:0}.report-entry{border:1px solid #91caff;background:#f0f7ff;color:#1677ff;border-radius:3px;padding:.3rem .7rem;font:inherit;white-space:nowrap}.original-report-dialog{padding:0;min-width:0;width:min(94vw,1320px);max-width:94vw;height:86dvh;max-height:90dvh;overflow:hidden}.original-report-header{height:4rem;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;border-bottom:1px solid #e8ecf1;gap:1rem}.original-report-actions{display:flex;gap:.6rem}.original-report-layout{display:grid;grid-template-columns:230px minmax(0,1fr);height:calc(100% - 4rem);min-height:0}.original-report-list{border-right:1px solid #e8ecf1;overflow:auto;padding:.6rem;background:#fafbfd}.original-report-item{display:block;text-align:left;background:#fff;border:1px solid #e4e9f0;border-radius:4px;width:100%;padding:.7rem;margin-bottom:.5rem;color:#596676;overflow-wrap:anywhere;font:inherit}.original-report-item.active{border-color:#1890ff;background:#eef7ff;color:#1677ff}.original-report-item small{display:block;margin-top:.35rem;color:#8995a4;font:inherit}.original-report-main{display:flex;flex-direction:column;min-width:0;min-height:0}.original-report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.3rem;padding:.6rem 1rem;border-bottom:1px solid #e8ecf1}.original-report-toolbar>span{overflow-wrap:anywhere}.original-report-toolbar a{white-space:nowrap}.original-report-preview{flex:1;min-height:0;overflow:auto;background:#f2f4f7;padding:1rem;display:flex;flex-direction:column;align-items:center}.original-report-preview img{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 2px 8px #0001;cursor:zoom-in;flex-shrink:0}.original-report-preview img.full-size{max-width:none;cursor:zoom-out;align-self:flex-start}.original-report-preview iframe{width:100%;height:100%;min-height:350px;border:0;background:#fff;flex:1}.report-preview-empty{margin:auto;text-align:center;color:#84909f;line-height:2}.report-preview-empty span{font-size:1rem}.report-list-empty{color:#9aa5b3;padding:1rem .4rem;font-size:1rem;line-height:1.7}@media(max-width:700px){.original-report-layout{grid-template-columns:150px minmax(0,1fr)}.original-report-header{height:auto;min-height:4rem}.original-report-toolbar{flex-wrap:wrap}}
-.test-time-scroll .test-time-matrix{min-width:820px}.test-time-scroll .test-time-matrix th:first-child{width:28%}.test-time-scroll .test-time-matrix th:not(:first-child){width:24%}.test-time-matrix .report-entry{display:block;margin:.45rem auto 0;padding:.25rem .4rem;font-size:1rem}.lab-card-heading{justify-content:flex-start}
-.test-time-matrix .department-group .report-entry{margin:0 auto;background:#fff}.test-time-matrix .department-group td{vertical-align:middle}
+/* ===== 水印 ===== */
+.watermarks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:150px}
+.watermarks span{color:rgba(0,0,0,.07);font-weight:600;white-space:nowrap;transform:rotate(-18deg);font-size:14px;padding-top:44px;margin-left:-34px}
+.content{position:relative;z-index:1}
+
+/* ===== 顶层页签 ===== */
+.tabs{display:flex;gap:30px;border-bottom:1px solid #f0f0f0;font-size:14px;color:#262626}
+.tabs span{position:relative;padding:13px 2px;cursor:pointer;white-space:nowrap}
+.tabs span.active{color:#448ef7;font-weight:500}
+.tabs span.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#448ef7}
+
+/* ===== 患者信息头 ===== */
+.banner{padding:20px 0 4px}
+.b-row1{display:flex;align-items:center;gap:10px}
+.b-row1 h1{font-size:20px;margin:0;font-weight:700}
+.b-row1 .en{color:#9aa1ac;font-size:12px}
+.arc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-row1 .taglink{color:#448ef7;font-size:14px;cursor:pointer}
+.b-actions{margin-left:auto;display:flex;gap:12px}
+.btn{border-radius:4px;border:1px solid #d9d9d9;background:#fff;padding:5px 16px;color:#262626}
+.btn.primary{background:#448ef7;border-color:#448ef7;color:#fff}
+.b-grid{display:grid;grid-template-columns:1.15fr 1fr 1.45fr;row-gap:17px;column-gap:24px;margin-top:22px}
+.b-grid .lab{color:#262626}
+.copy{color:#8aa4b8;cursor:pointer;margin-left:6px;font-size:12px}
+.edit-pen{color:#448ef7;cursor:pointer}
+
+/* ===== 二级页签（DMS） ===== */
+.subtabs{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 20px}
+.subtabs span{border:1px solid #d9d9d9;background:#fff;border-radius:3px;padding:5px 16px;color:#262626;cursor:pointer}
+.subtabs span.active{color:#448ef7;border-color:#448ef7}
+
+/* ===== 卡片/表格 ===== */
+.card{border:1px solid #f0f0f0;border-radius:4px;padding:18px 20px;margin-bottom:22px}
+.card h2{font-size:20px;margin:0 0 16px;font-weight:700}
+table{width:100%;border-collapse:collapse}
+th{background:#fafafa;color:#262626;font-weight:500;padding:9px 16px;text-align:left}
+td{padding:9px 16px;border-bottom:1px solid #f5f5f5;color:#595959}
+.empty{padding:54px 0;text-align:center;color:#bfc6cd}
+.empty .boxicon{width:52px;height:38px;margin:0 auto 12px;border:2px solid #d8dde3;border-radius:6px;position:relative}
+.empty .boxicon::before{content:"";position:absolute;left:-7px;right:-7px;top:-9px;height:12px;border:2px solid #d8dde3;border-radius:4px}
+.vouchers{display:flex;gap:10px;align-items:center}
+.vouchers h2{margin:0 18px 0 0}
+.vtab{border:1px solid #d9d9d9;border-radius:3px;padding:5px 16px;color:#262626;cursor:pointer;background:#fff}
+.vtab.active{color:#448ef7;border-color:#448ef7}
+
+/* ===== 健康订阅信息 · 左侧导航 + 内容区 ===== */
+.health-layout{display:flex;gap:28px;margin-top:18px;align-items:flex-start}
+.health-nav{display:flex;flex-direction:column;gap:6px;width:152px;flex-shrink:0}
+.health-nav .tool-item{display:inline-flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid transparent;border-radius:6px;font-size:14px;cursor:pointer;color:#262626;background:transparent}
+.health-nav .tool-item svg{width:16px;height:16px;flex-shrink:0}
+.health-nav .tool-item:hover{background:#f3f7fc}
+.health-nav .tool-item.active{background:#e8f2ff;color:#448ef7;font-weight:500}
+
+/* ===== 业务领域 · 圆形分类（横向长条） ===== */
+.domain-section{margin-top:24px;border:1px solid #f0f0f0;border-radius:4px;background:#fff;padding:10px 18px;width:100%;display:flex;align-items:center;gap:22px}
+.domain-title{font-size:12px;color:#8c96a3;letter-spacing:1px;white-space:nowrap}
+.domain-list{display:flex;gap:12px}
+.domain-item{width:40px;height:40px;border-radius:50%;border:1px solid #e2e6ec;background:#fff;color:#4b5563;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;user-select:none}
+.domain-item:hover{border-color:#448ef7;color:#448ef7;transform:translateY(-1px)}
+.domain-item.active{background:linear-gradient(135deg,#448ef7,#6aa5ff);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 3px 8px rgba(68,142,247,.3)}
+
+
+/* ===== 用户线上信息视图 ===== */
+.day-scroll{max-height:460px;overflow-y:auto;padding-right:6px}
+.day-row{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 2px;border-bottom:1px dashed #f0f2f5}
+.day-row:last-child{border-bottom:0}
+.day-date{color:#448ef7;font-weight:600;font-size:13px;white-space:nowrap;padding-top:2px}
+.day-bullets{margin:0;padding-left:15px;color:#595959;line-height:1.6;font-size:13px}
+.day-bullets li{margin:2px 0}
+.domain-empty{border:1px solid #f0f0f0;border-radius:4px;background:#fff;padding:64px 0;text-align:center;color:#bfc6cd;display:none;flex-direction:column;gap:12px}
+.view{display:none}.view.active{display:block}
+.w-card{border:1px solid #f0f0f0;border-radius:4px;background:#fff;padding:16px 18px;margin-bottom:18px}
+.w-card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.w-card-head h3{font-size:15px;margin:0;font-weight:700}
+.w-count{color:#8c96a3;font-size:12px}
+.w-table{width:100%;border-collapse:collapse}
+.w-table th{background:#fafafa;padding:9px 14px;text-align:left;font-weight:500;border-bottom:1px solid #f0f0f0}
+.w-table td{padding:11px 14px;border-bottom:1px solid #f5f5f5;vertical-align:top}
+.w-list{margin:0;padding-left:16px;color:#595959;line-height:1.7}
+.q-tag{display:inline-block;padding:2px 10px;border-radius:3px;background:#eef4fd;color:#448ef7;font-size:12px}
+.chat-scroll{max-height:460px;overflow-y:auto;padding-right:6px}
+.chat-row{padding:9px 2px;border-bottom:1px dashed #f0f2f5}
+.chat-row:last-child{border-bottom:0}
+.chat-meta2{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.chat-time{color:#9aa3ad;font-size:12px}
+.role-tag{font-size:12px;padding:1px 8px;border-radius:3px}
+.r-pt{color:#448ef7;background:#e8f2ff}
+.r-dr{color:#43959a;background:#ebfefb}
+.r-sv{color:#c34524;background:#fdf2e9}
+.chat-text{color:#333;line-height:1.6;white-space:pre-wrap}
+.sim-tag{font-size:11px;color:#e08a3c;border:1px dashed #e0a35c;background:#fdf6ec;padding:0 7px;border-radius:3px;font-weight:400}
+.chat-img{display:block;margin-top:8px;max-width:240px;width:100%;border:1px solid #e5eaf0;border-radius:6px}
+.attach-link{display:inline-flex;align-items:center;gap:5px;margin-top:6px;color:#448ef7;font-size:12px;cursor:pointer}
+.attach-link svg{width:13px;height:13px}
+.attach-link:hover{text-decoration:underline}
+.chat-img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out}
+.lightbox img{max-width:86vw;max-height:86vh;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+
+/* ===== 用户动态追踪 · 状态步骤条 ===== */
+.flow-card{border:1px solid #f0f0f0;border-radius:4px;background:#fff;padding:22px 28px 20px;margin-top:24px;overflow:hidden}
+.flow-head{display:flex;justify-content:flex-end;margin-bottom:24px}
+.flow-head .cur{font-size:13px;color:#8c96a3}
+.flow-head .cur b{color:#448ef7;font-weight:600}
+.flow-steps{display:flex;align-items:flex-start}
+.fstep{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:80px}
+.fnode{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;background:#fff;border:1.5px solid #d9dfe6;position:relative}
+.fstep.done .fnode{background:#448ef7;border-color:#448ef7;color:#fff}
+.fstep.done span{color:#262626}
+.fstep span{font-size:13px;white-space:nowrap}
+.fline{width:70px;flex:none;height:2px;background:#e5e9ef;margin-top:10px}
+.fline.done{background:#448ef7}
+
+/* ===== 用户动态追踪 · 报告卡片 ===== */
+.report-area{margin-top:22px}
+.report-grid{display:block}
+.report-card{width:1136px;border:1px solid #eef1f5;border-radius:6px;background:#fff;display:flex;flex-direction:column}
+.report-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #f0f2f5}
+.report-stage{font-size:12px;padding:2px 9px;border-radius:3px;white-space:nowrap}
+.st-fv{color:#448ef7;background:#e8f2ff}
+.st-mo{color:#43959a;background:#ebfefb}
+.st-fu{color:#c34524;background:#fdf2e9}
+.report-head h4{margin:0;font-size:15px;flex:1}
+.report-src{font-size:11px;color:#b3bcc9}
+.report-body{padding:14px 16px;font-size:13px;overflow-wrap:break-word}
+.report-meta{color:#8c96a3;font-size:12px;margin-bottom:10px}
+.report-interp{background:#f5f9ff;border-left:3px solid #448ef7;padding:9px 12px;border-radius:0 4px 4px 0;color:#333;line-height:1.75;margin-bottom:14px}
+.report-interp p{margin:0 0 6px}
+.report-interp p:last-child{margin:0}
+.rsec{margin-bottom:14px}
+.rsec h5{font-size:13.5px;margin:0 0 7px;color:#262626}
+.rsec p{margin:0 0 8px;color:#595959;line-height:1.75}
+.rsec ul{margin:0 0 8px;padding-left:16px;color:#595959;line-height:1.75}
+.metric-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mchip{background:#f5f8fc;border-radius:4px;padding:6px 12px;font-size:12px;color:#8c96a3}
+.mchip b{display:block;font-size:16px;color:#262626;margin-top:2px}
+
+.fstep{cursor:pointer}
+.fstep.active span{color:#448ef7;font-weight:600}
+.fstep.active .fnode{box-shadow:0 0 0 3px #e8f2ff}
+.report-date{font-size:11px;color:#8c96a3;white-space:nowrap}
+.st-na{color:#8c96a3;background:#f0f2f5}
+.ai-mark{background:linear-gradient(transparent 42%,#ffe58f 42%,#ffe58f 88%,transparent 88%);padding:0 2px;border-radius:2px}
+.ai-chip{display:inline-flex;align-items:center;margin-left:6px;font-size:11px;color:#ad6800;background:#fff7e6;border:1px solid #ffd591;border-radius:10px;padding:1px 8px;vertical-align:1px;white-space:nowrap}
+.ai-legend{margin-bottom:12px;font-size:12px;color:#ad6800;background:#fff7e6;border:1px solid #ffd591;border-radius:4px;padding:6px 12px}
+.ai-mark{position:relative;cursor:pointer}
+.ai-mark .ai-chip{display:none;position:absolute;left:0;bottom:calc(100% + 9px);z-index:20;white-space:nowrap;width:max-content;max-width:520px;box-shadow:0 6px 18px rgba(173,104,0,.16)}
+.ai-mark.open .ai-chip{display:inline-flex}
+.ai-mark .ai-chip::after{content:"";position:absolute;left:18px;bottom:-5px;width:10px;height:10px;background:#fff7e6;border-right:1px solid #ffd591;border-bottom:1px solid #ffd591;transform:rotate(45deg)}
+.att-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.att-cat{display:flex;flex-direction:column;border:1px solid #eef1f5;border-radius:12px;padding:12px;cursor:pointer;background:#fff;transition:border-color .18s,box-shadow .18s}
+.att-cat:hover{border-color:#d9e4f5;box-shadow:0 6px 18px rgba(68,142,247,.12)}
+.att-cat:has(.att-item){cursor:pointer}
+.att-cat-title{order:1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:#262626;line-height:1.4}
+.att-count-chip{font-size:12px;color:#448ef7;background:#e8f2ff;border-radius:10px;padding:1px 9px;font-weight:400;white-space:nowrap}
+.att-cat-sub{order:2;margin:3px 0 0;font-size:12px;color:#9aa3ad;line-height:1.5}
+.att-cat .att-grid{order:3;margin-top:10px;display:flex;gap:6px}
+.att-item{flex:1;min-width:0;margin:0;border-radius:8px}
+.att-cat .att-grid:empty::before{content:"暂无附件";display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;border:1.5px dashed #d5dce4;border-radius:10px;color:#a7b0bc;font-size:12px}
+.att-item img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;background:#f5f7fa}
+.att-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.att-item{margin:0;cursor:zoom-in}
+.att-item img{width:100%;height:150px;object-fit:cover;border:1px solid #e5eaf0;border-radius:6px;display:block;background:#fff}
+.att-name{display:none}
+.att-time{font-size:10px;color:#9aa3ad;margin-top:4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att-album{position:relative;cursor:pointer}
+.att-album img{transition:transform .2s}
+.att-album:hover img{transform:scale(1.05)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.94);border:0;font-size:24px;line-height:1;cursor:pointer;color:#262626;z-index:3}
+.lb-prev{left:22px}.lb-next{right:22px}
+.lb-btn:hover{background:#fff}
+.lb-count{position:absolute;top:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(0,0,0,.35);padding:4px 16px;border-radius:12px}
+.lb-cap{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;background:rgba(0,0,0,.4);padding:6px 18px;border-radius:14px;white-space:nowrap}
+.att-more{display:none}
+.visit-row{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid #f5f5f5;font-size:13px}
+.visit-row span{color:#8c96a3}
+.visit-row b{color:#262626;font-weight:400}
+.order-item{border:1px solid #eef1f5;border-radius:8px;padding:16px 18px}
+.order-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #f2f4f7}
+.order-no{color:#8c96a3;font-size:13px}
+.order-prod{display:flex;gap:14px;padding:16px 0}
+.prod-thumb{width:64px;height:64px;border-radius:12px;background:#3d7a8c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;flex-shrink:0}
+.prod-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.prod-line1,.prod-line2{display:flex;justify-content:space-between;gap:12px}
+.prod-title{font-size:15px;font-weight:600;color:#262626;line-height:1.5}
+.prod-price{font-size:15px;font-weight:600;color:#262626;white-space:nowrap}
+.prod-desc{color:#9aa1ac;font-size:13px;line-height:1.6}
+.prod-qty{color:#9aa1ac;font-size:13px;white-space:nowrap}
+.order-link-row{padding-top:12px;border-top:1px solid #f2f4f7}
+.order-link{color:#448ef7;font-size:13px;cursor:pointer;text-decoration:none}
+.order-link:hover{text-decoration:underline}
+
+[hidden]{display:none!important}
+
+/* ===== 一键总结 ===== */
+.ai-btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:8px 20px;font-size:13px;color:#fff;cursor:pointer;background:linear-gradient(90deg,#448ef7,#7b6cf0)}
+.ai-btn:disabled{opacity:.65;cursor:default}
+.ai-btn svg{width:14px;height:14px}
+.ai-summary{border:1px solid #e3e9ff;background:linear-gradient(180deg,#f7f9ff,#fff);border-radius:6px;padding:16px 18px;margin-bottom:16px;width:1136px}
+.ai-summary-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ai-tag{font-size:12px;color:#fff;background:linear-gradient(90deg,#448ef7,#7b6cf0);border-radius:3px;padding:2px 10px}
+.ai-time{font-size:12px;color:#8c96a3}
+.copy-btn{margin-left:auto;border:1px solid #d9d9d9;background:#fff;border-radius:4px;padding:3px 14px;font-size:12px;color:#262626;cursor:pointer}
+.copy-btn:hover{color:#448ef7;border-color:#448ef7}
+.ai-text{white-space:pre-wrap;font-size:13px;line-height:1.9;color:#333}
+
+.fstep.ai-node .fnode{background:linear-gradient(90deg,#448ef7,#7b6cf0);border-color:transparent}
+.fstep.ai-node .fnode svg{width:13px;height:13px}
+.fstep.ai-node span{background:linear-gradient(90deg,#448ef7,#7b6cf0);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+
+/* ===== 新页签设计区 ===== */
+.panel{display:none}
+.panel.active{display:block}
+.design-canvas{min-height:560px;border:1px dashed #cfd6de;border-radius:6px;margin-top:22px;display:flex;align-items:center;justify-content:center;color:#a7b0bc;font-size:16px;letter-spacing:1px;background:#fdfdfd}
+
+#onlineData.album-mode>.w-card:not(#attCard){display:none}#onlineData.album-mode #attCard>.w-card-head,#onlineData.album-mode #attCard>.att-cats{display:none}.attachment-album-page{width:100%;min-width:0}.album-page-head{display:flex;align-items:center;gap:16px;padding:4px 0 20px;border-bottom:1px solid #edf0f4}.album-back{background:white;border:1px solid #dce3ec;color:#448ef7;padding:7px 12px;border-radius:4px}.album-page-title{font-size:17px}.album-page-count{font-size:13px;color:#8c96a3}.album-page-arrows{margin-left:auto;display:flex;gap:8px}.album-page-arrows button{border:1px solid #dce3ec;background:white;color:#596676;border-radius:4px;width:34px;height:34px;font-size:24px}.album-page-track{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;padding:24px 2px 18px;min-width:0;scroll-snap-type:x proximity;scrollbar-color:#b6c3d3 #f1f4f8;scrollbar-width:auto}.album-page-track::-webkit-scrollbar{height:12px}.album-page-track::-webkit-scrollbar-track{background:#f1f4f8;border-radius:6px}.album-page-track::-webkit-scrollbar-thumb{background:#b6c3d3;border:2px solid #f1f4f8;border-radius:6px}.album-page-item{flex:0 0 360px;width:360px;margin:0;scroll-snap-align:start}.album-page-image{width:100%;height:440px;padding:12px;border:1px solid #e4eaf2;border-radius:6px;background:#f7f9fc;cursor:zoom-in}.album-page-image img{display:block;width:100%;height:100%;object-fit:contain}.album-page-item figcaption{padding:12px 2px;line-height:1.6}.album-page-item figcaption strong{display:block;font-size:14px;font-weight:500;color:#303741}.album-page-item figcaption span{font-size:12px;color:#8c96a3}.att-cat:focus-visible{outline:2px solid #448ef7;outline-offset:3px}@media(max-width:700px){.album-page-head{flex-wrap:wrap;gap:10px}.album-page-item{flex-basis:280px;width:280px}.album-page-image{height:360px}}
+
+/* 二级相册沿用150px缩略图，不直接展示大图。 */
+.album-page-track{gap:14px;padding:14px 2px 12px;align-items:flex-start}.album-page-item{flex:0 0 150px;width:150px}.album-page-image{height:150px;padding:0;border-radius:6px;background:#fff;overflow:hidden}.album-page-image img{object-fit:cover;border-radius:6px}.album-page-item figcaption{padding:6px 0;line-height:1.5}.album-page-item figcaption strong{font-size:12px}.album-page-item figcaption span{font-size:10px}.album-page-head{padding-bottom:12px}@media(max-width:700px){.album-page-item{flex-basis:150px;width:150px}.album-page-image{height:150px}}
+.att-cat,.att-cat:has(.att-item){cursor:default}.att-cat:hover{border-color:#eef1f5;box-shadow:none}.att-album:hover img{transform:none}
+
+.att-cats{position:relative}.att-cats>.report-category{cursor:pointer}.att-cats>.report-category:hover{border-color:#b7d2fa}.att-cats.report-category-open{height:var(--category-row-height);min-height:var(--category-row-height)}.att-cats.report-category-open>.att-cat:not(.report-category){visibility:hidden;pointer-events:none}.att-cats.report-category-open>.report-category{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;background:#fff;border-color:#b7d2fa;box-shadow:0 4px 14px #448ef710;cursor:default}.att-cats.report-category-open>.report-category .att-grid{display:flex;gap:14px;overflow-x:auto;flex:1;min-height:0;align-items:flex-start}.att-cats.report-category-open>.report-category .att-item{flex:0 0 150px;width:150px}.report-category-close{display:none;background:#fff;border:1px solid #dce3ec;border-radius:4px;color:#6d7c8e;font-size:12px;padding:3px 9px;margin-left:auto}.report-category-open .report-category-close{display:inline-block}.report-category .att-cat-title{justify-content:flex-start}.report-category .att-count-chip{margin-left:auto}.report-category-open .report-category .att-count-chip{margin-left:6px}
+.att-cats.report-category-open>.report-category .att-item{flex:0 0 var(--original-thumb-width);width:var(--original-thumb-width)}
+
+.att-cats.report-category-open>.report-category{padding:12px;justify-content:flex-start;overflow:hidden}.att-cats.report-category-open>.report-category .att-cat-title{flex:0 0 auto;min-height:0;margin:0;padding:0 58px 0 0;line-height:1.4;align-items:center}.att-cats.report-category-open>.report-category .att-cat-sub{flex:0 0 auto;margin:3px 0 0;line-height:1.5}.att-cats.report-category-open>.report-category .att-grid{flex:0 0 auto;min-height:0;height:auto;margin-top:10px;padding:0;gap:6px;overflow-x:auto;overflow-y:hidden;align-items:flex-start}.att-cats.report-category-open>.report-category .att-item{margin:0}.report-category-open .report-category-close{position:absolute;right:12px;top:10px;margin:0;padding:2px 8px;line-height:18px;height:24px}
+
+.report-category .report-placeholder{display:none}.att-cats.report-category-open>.report-category .report-placeholder{display:block}.att-cats.report-category-open>.report-category .att-grid{overflow-x:scroll;overflow-y:hidden;padding-bottom:3px;scrollbar-width:auto;scrollbar-color:#aebdce #f0f3f7}.report-category-open .report-category .att-grid::-webkit-scrollbar{height:10px}.report-category-open .report-category .att-grid::-webkit-scrollbar-track{background:#f0f3f7;border-radius:5px}.report-category-open .report-category .att-grid::-webkit-scrollbar-thumb{background:#aebdce;border:2px solid #f0f3f7;border-radius:5px}
+.att-cats.report-category-open>.report-category .att-cat-sub{display:none}
+
+.att-item>.att-name{display:block;font-size:12px;font-weight:500;color:#596676;line-height:18px;height:18px;margin:0 0 6px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.att-item figcaption{margin:0}.att-item img{flex-shrink:0}
+.att-item>.att-name{display:none}
+.report-category-open .report-category-close{position:static;display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:24px;margin:0 2px 0 0;padding:0;border:0;background:transparent;color:#596676;font-size:25px;line-height:1}.att-cats.report-category-open>.report-category .att-cat-title{padding-right:0;gap:6px}
+.lightbox{z-index:9999}.lightbox .lb-btn{position:fixed;top:50%;z-index:10002;pointer-events:auto;display:flex;align-items:center;justify-content:center;cursor:pointer;transform:translateY(-50%);padding:0}.lightbox .lb-prev{left:22px;right:auto}.lightbox .lb-next{right:22px;left:auto}.lightbox>img{position:relative;z-index:1;max-width:calc(100vw - 160px);pointer-events:none}.lightbox .lb-count,.lightbox .lb-cap{z-index:10001}.att-cats.report-category-open>.report-category .att-cat-title{align-items:center}.report-category-open .report-category-close{height:20px;width:20px;flex:0 0 20px;line-height:1;padding:0;align-self:center}.report-category-close svg{display:block;flex-shrink:0}
+
+/* 相册翻页控件集中在视窗底部，明确展示文字。 */
+#lightbox{position:fixed;inset:0;width:100vw;height:100dvh;max-width:100vw;margin:0;padding:28px 24px 112px;overflow:hidden;z-index:2147483000;isolation:isolate;box-sizing:border-box}#lightbox>img{max-width:calc(100vw - 48px);max-height:calc(100dvh - 150px);object-fit:contain;z-index:1}#lightbox .lb-navigation{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:18px;width:max-content;max-width:calc(100vw - 24px);height:48px;padding:0;z-index:10;cursor:default}#lightbox .lb-navigation .lb-btn{position:static;inset:auto;transform:none;display:inline-flex;align-items:center;justify-content:center;min-width:120px;width:auto;height:44px;padding:0 16px;border:1px solid #d9e1eb;border-radius:6px;background:#fff;color:#262626;font-size:15px;line-height:1;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 2px 10px #0002}#lightbox .lb-navigation .lb-next{background:#448ef7;border-color:#448ef7;color:#fff}#lightbox .lb-navigation .lb-btn:hover{filter:brightness(.95)}#lightbox .lb-navigation .lb-btn:focus-visible{outline:2px solid white;outline-offset:3px}#lightbox .lb-navigation .lb-count{position:static;inset:auto;transform:none;display:block;min-width:60px;text-align:center;padding:6px 10px;margin:0;font-size:14px;color:white;background:#0005;white-space:nowrap}#lightbox .lb-cap{position:fixed;top:auto;bottom:80px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 30px);overflow:hidden;text-overflow:ellipsis;z-index:8}
+
+#lightbox .lb-btn:disabled{opacity:.4;cursor:not-allowed;filter:none;background:#dbe1e8;border-color:#dbe1e8;color:#768291;box-shadow:none}#lightbox .lb-image-viewport{width:100%;height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 16px 16px;box-sizing:border-box;cursor:default;scrollbar-width:auto;scrollbar-color:#b8c6d6 #ffffff18}#lightbox .lb-image-viewport img{display:block;width:auto;max-width:100%;height:auto;max-height:none;margin:0 auto;pointer-events:auto;object-fit:contain;border-radius:8px;box-shadow:0 12px 40px #0006}#lightbox .lb-image-viewport::-webkit-scrollbar{width:10px}#lightbox .lb-image-viewport::-webkit-scrollbar-thumb{background:#b8c6d6;border-radius:5px}#lightbox .lb-image-viewport::-webkit-scrollbar-track{background:#ffffff18}
+
+/* 单一查看页面负责长报告滚动，图片不建立独立滚动容器。 */
+#lightbox{display:none;overflow-x:hidden;overflow-y:auto;align-items:flex-start;justify-content:center;padding:24px 24px 130px;scrollbar-width:auto;scrollbar-color:#b8c6d6 #2e3440;overscroll-behavior:contain}#lightbox .lb-image-viewport{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:0 0 100%;width:100%;height:auto;min-height:calc(100dvh - 154px);overflow:visible;overscroll-behavior:auto;padding:0;cursor:default}#lightbox .lb-image-viewport img{flex:0 0 auto;display:block;width:auto;max-width:100%;height:auto;max-height:none;margin:0 auto;object-fit:contain}#lightbox::-webkit-scrollbar{width:10px}#lightbox::-webkit-scrollbar-thumb{background:#b8c6d6;border-radius:5px}#lightbox::-webkit-scrollbar-track{background:#2e3440}#lightbox .lb-navigation{padding:0 12px;border-radius:8px;background:#242b37e6}#lightbox .lb-cap{background:#242b37e6}
+
+#lightbox{overflow-x:auto}#lightbox .lb-image-viewport{align-items:center}#lightbox .lb-image-viewport img{cursor:zoom-in;pointer-events:auto}.lb-zoom-out{position:fixed;right:30px;top:24px;z-index:20;display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid #dce3ec;border-radius:6px;background:#fff;color:#46566b;cursor:pointer;box-shadow:0 2px 10px #0003}.lb-zoom-out:hover{background:#edf5ff;color:#448ef7}
+
+.day-row{grid-template-columns:86px minmax(0,1fr);gap:12px;padding:13px 2px}.day-content{min-width:0}.day-headline{font-family:"Heiti SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;font-weight:650;line-height:1.55;color:#263f5a;border-left:3px solid #448ef7;padding:2px 0 2px 9px;margin:0 0 7px;letter-spacing:.15px}.day-content .day-bullets{margin:0;padding-left:17px}.day-content .attach-link{margin-top:7px}.day-row .day-date{padding-top:4px}
+.questionnaire-original-link{color:#448ef7;text-decoration:none;font-size:13px;font-weight:400;margin-left:12px;white-space:nowrap}.questionnaire-original-link:hover{text-decoration:underline}.questionnaire-original-link:focus-visible{outline:2px solid #448ef7;outline-offset:3px}
+.questionnaire-filter-label{display:block;margin-bottom:5px}#questionnaireTypeFilter{font:inherit;color:#596676;border:1px solid #d9e1eb;border-radius:4px;background:white;padding:4px 8px;min-width:88px;cursor:pointer}
+
+.questionnaire-type-tags{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}.questionnaire-type-tag{border:1px solid transparent;border-radius:4px;padding:4px 14px;line-height:22px;font-size:13px;font-weight:500;cursor:pointer}.questionnaire-type-tag.tag-all{color:#52677f;background:#f2f4f7;--tag-color:#52677f}.questionnaire-type-tag.tag-initial{color:#448ef7;background:#edf5ff;--tag-color:#448ef7}.questionnaire-type-tag.tag-followup{color:#138c88;background:#eaf9f6;--tag-color:#138c88}.questionnaire-type-tag.tag-monthly{color:#b9761b;background:#fff6e8;--tag-color:#b9761b}.questionnaire-type-tag.active{border-color:var(--tag-color);box-shadow:0 0 0 1px var(--tag-color) inset}.questionnaire-type-tag:hover{filter:brightness(.97)}.questionnaire-type-tag:focus-visible{outline:2px solid var(--tag-color);outline-offset:3px}
+.questionnaire-type-heading{width:290px;vertical-align:middle}.questionnaire-type-heading-inner{display:flex;align-items:center;gap:9px;white-space:nowrap}.questionnaire-type-heading .questionnaire-type-tags{display:inline-flex;flex-wrap:nowrap;gap:4px;margin:0}.questionnaire-type-heading .questionnaire-type-tag{font-size:11px;line-height:18px;padding:1px 6px;border-radius:3px;font-weight:400}
+
+/* 问卷内容筛选不再参与整列宽度计算，附件网格宽度保持稳定。 */
+html{scrollbar-gutter:stable}.health-layout>.content-col{flex:1 1 0%;width:0;min-width:0;max-width:100%}.health-layout #view-online,.health-layout #onlineData{width:100%;min-width:0}#attCard{width:100%;min-width:0}.questionnaire-filter-table{width:100%;table-layout:fixed}.questionnaire-filter-table th:first-child{width:132px}.questionnaire-filter-table th.questionnaire-type-heading{width:290px}.questionnaire-filter-table td{overflow-wrap:anywhere}.questionnaire-info-card{overflow-anchor:none}.questionnaire-filter-table tbody tr[hidden]{display:none!important}
+.questionnaire-type-tag.tag-all{color:#7c4ec4;background:#f3edfc;--tag-color:#7c4ec4}
+
+.questionnaire-type-tag.tag-all:not(.active),.questionnaire-type-tag.tag-initial:not(.active),.questionnaire-type-tag.tag-followup:not(.active),.questionnaire-type-tag.tag-monthly:not(.active){color:#9098a4;background:#f2f3f5;border-color:#e4e7ec;box-shadow:none}.questionnaire-type-tag.tag-all.active{color:#7c4ec4;background:#f3edfc}.questionnaire-type-tag.tag-initial.active{color:#448ef7;background:#edf5ff}.questionnaire-type-tag.tag-followup.active{color:#138c88;background:#eaf9f6}.questionnaire-type-tag.tag-monthly.active{color:#b9761b;background:#fff6e8}
+
+
+
+.questionnaire-filter-table th.questionnaire-type-heading{width:140px;position:relative;overflow:visible}.questionnaire-type-heading-inner{position:relative;gap:5px;align-items:center}.questionnaire-filter-toggle{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:0;border-radius:3px;background:transparent;color:#8c96a3;cursor:pointer}.questionnaire-filter-toggle:hover,.questionnaire-filter-toggle[aria-expanded="true"]{color:#448ef7;background:#e8f2ff}.questionnaire-filter-toggle.has-selection{color:#448ef7}.questionnaire-type-heading #questionnaireFilterMenu{position:absolute;left:0;top:calc(100% + 9px);z-index:30;display:grid;grid-template-columns:repeat(2,max-content);gap:7px;margin:0;padding:12px;background:#fff;border:1px solid #e7ebf1;border-radius:6px;box-shadow:0 6px 22px #25344c24}.questionnaire-type-heading #questionnaireFilterMenu[hidden]{display:none!important}.questionnaire-type-heading #questionnaireFilterMenu .questionnaire-type-tag{min-width:54px;padding:3px 9px;font-size:12px;line-height:20px}.questionnaire-info-card{overflow:visible}
+
+.questionnaire-type-heading #questionnaireFilterMenu{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:108px;padding:5px 0}.questionnaire-type-heading #questionnaireFilterMenu .questionnaire-type-tag{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-width:0;padding:7px 14px;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;color:#595959;font-size:12px;font-weight:400;line-height:20px;text-align:left;filter:none}.questionnaire-type-heading #questionnaireFilterMenu .questionnaire-type-tag:hover{background:#f5f7fa}.questionnaire-type-heading #questionnaireFilterMenu .questionnaire-type-tag.active{background:transparent;color:#448ef7;border:0;box-shadow:none}.questionnaire-type-heading #questionnaireFilterMenu .questionnaire-type-tag::after{content:"✓";width:12px;visibility:hidden;color:#448ef7;font-size:13px}.questionnaire-type-heading #questionnaireFilterMenu .questionnaire-type-tag.active::after{visibility:visible}
+.questionnaire-filter-table th:first-child{width:285px}.questionnaire-date-cell{white-space:nowrap}.questionnaire-date-cell .questionnaire-original-link{font-size:12px;margin-left:9px}
+.questionnaire-filter-table th:first-child{width:170px}.questionnaire-date-cell .questionnaire-original-link{display:block;margin:5px 0 0;font-size:12px}
+
+/* 阶段是固定事件类型，图标不表达完成状态。 */
+#view-flow .flow-card{width:100%;min-width:0;padding:22px 24px}.flow-steps{display:flex;align-items:flex-start;width:100%;gap:0;overflow-x:auto;padding:5px 2px 12px}.flow-steps .fstep{appearance:none;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:9px;flex:1 0 112px;min-width:112px;padding:0 5px;cursor:pointer;color:#6e7f94}.flow-steps .fnode{width:38px;height:38px;border-radius:10px;border:1px solid #dce4ee;background:#f7f9fc;color:#74869c;box-shadow:none}.flow-steps .fnode svg{width:21px;height:21px}.flow-steps .fstep.active .fnode{background:#edf5ff;border-color:#448ef7;color:#448ef7;box-shadow:0 0 0 3px #448ef710}.flow-steps .fstep>span{font-size:14px;color:#52677f;white-space:nowrap}.flow-steps .fstep.active>span{color:#448ef7;font-weight:600}.flow-steps .activity-node-meta{font-size:12px;font-weight:400;color:#98a4b4;white-space:nowrap}.flow-steps .fline{height:1px;background:#e5eaf1;flex:0 1 70px;width:70px;min-width:16px;margin-top:19px}.report-area{width:100%;min-width:0}.report-grid{display:block;width:100%;height:650px;overflow:auto;scrollbar-gutter:stable;overscroll-behavior-y:contain}.activity-stage-panel{width:100%;min-width:0}.activity-stage-heading{display:flex;align-items:center;justify-content:space-between;padding:0 2px 14px;color:#303f52}.activity-stage-heading strong{font-size:16px;font-weight:600}.activity-stage-heading span{font-size:12px;color:#98a4b4}.activity-record-label{font-size:12px;color:#448ef7;margin:0 0 8px}.activity-stage-panel .report-card{width:100%;height:auto;min-width:0;border-radius:6px}.activity-stage-panel .report-head{flex-wrap:wrap;min-height:48px}.activity-stage-panel .report-body{height:auto;max-height:none;min-height:0;overflow:visible;line-height:1.8;padding:18px 22px;font-size:14px}.activity-stage-panel .rsec{margin-bottom:20px}.activity-stage-panel .rsec h5{font-size:14px}.activity-history{margin-top:18px;border:1px solid #e8edf3;border-radius:6px;background:#fafbfd}.activity-history>summary{padding:13px 16px;font-size:14px;color:#65788e;cursor:pointer}.activity-history-record{margin:0 14px 12px;border-top:1px solid #e8edf3;padding-top:8px}.activity-history-record>summary{padding:6px 0 12px;font-size:13px;color:#52677f;cursor:pointer}.activity-history-empty{padding:0 16px 16px;font-size:13px;color:#9aa5b4}.activity-questionnaire .w-list{margin:0;padding-left:18px}.activity-questionnaire .w-list li{margin-bottom:7px}.ai-summary{width:100%;box-sizing:border-box;max-height:650px;overflow:auto}.report-card[hidden],.activity-stage-panel[hidden]{display:none!important}.flow-steps .fstep:focus-visible{outline:2px solid #448ef7;outline-offset:2px;border-radius:6px}
+
+.flow-steps .fstep[data-activity="首诊评估"]{--activity-color:#397ff0;--activity-tint:#eaf2ff}.flow-steps .fstep[data-activity="下单"]{--activity-color:#e89523;--activity-tint:#fff3df}.flow-steps .fstep[data-activity="面诊"]{--activity-color:#16a4a0;--activity-tint:#e5f8f5}.flow-steps .fstep[data-activity="用药阶段"]{--activity-color:#9262d8;--activity-tint:#f3eaff}.flow-steps .fstep[data-activity="随访评估"]{--activity-color:#df6f51;--activity-tint:#fff0eb}.flow-steps .fstep .fnode{width:44px;height:44px;background:var(--activity-tint);color:var(--activity-color);border-color:transparent}.flow-steps .fstep .fnode svg{width:25px;height:25px;stroke-width:1.9}.flow-steps .fstep.active .fnode{background:var(--activity-color);color:#fff;border-color:var(--activity-color);box-shadow:0 0 0 4px var(--activity-tint)}.flow-steps .fstep.active>span{color:var(--activity-color)}.flow-steps .activity-node-meta{font-size:12px;line-height:20px}.flow-steps .fline{margin-top:22px}
+.flow-steps .fstep[data-activity]{--activity-color:#397ff0;--activity-tint:#eaf2ff}
+
+.activity-stage-panel .report-head .activity-record-label{margin:0;padding:3px 9px;line-height:20px;font-size:12px;font-weight:500;color:#397ff0;background:#eaf2ff;border-radius:4px;white-space:nowrap}.activity-record-label[hidden]{display:none!important}.flow-steps .fnode{position:relative}.flow-steps .has-unread-activity .fnode{background:#397ff0;color:#fff;border-color:#397ff0;animation:activity-attention 2s ease-out infinite}.flow-steps .has-unread-activity .fnode::after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;background:#f2a429;border:2px solid #fff;border-radius:50%}.flow-steps .has-unread-activity .activity-node-meta{color:#397ff0;font-weight:500}@keyframes activity-attention{0%{box-shadow:0 0 0 0 #397ff044}75%,100%{box-shadow:0 0 0 9px #397ff000}}@media(prefers-reduced-motion:reduce){.flow-steps .has-unread-activity .fnode{animation:none;box-shadow:0 0 0 4px #eaf2ff}}
+.flow-steps .has-unread-activity .fnode::after{background:#f05252}
+
+/* 最新报告与历史各自滚动，历史入口固定在报告区底部。 */
+#view-flow .report-grid{height:650px;min-height:0;overflow:hidden;scrollbar-gutter:auto}#view-flow .activity-stage-panel{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}#view-flow .activity-stage-panel[hidden]{display:none!important}#view-flow .activity-stage-heading{flex:0 0 auto}#view-flow .activity-latest{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;overscroll-behavior-y:contain;padding-bottom:8px}#view-flow .activity-history{flex:0 0 auto;margin-top:10px;max-height:45%;overflow-y:auto;overflow-x:hidden;background:#fff;border:1px solid #e8edf3;box-shadow:0 -3px 10px #25344c06;scrollbar-gutter:stable}#view-flow .activity-history>summary{position:sticky;top:0;z-index:2;background:#fafbfd;padding:13px 16px}#view-flow .activity-history-record .report-card{margin-bottom:10px}
+
+.ai-mark .ai-chip{width:400px;max-width:calc(100vw - 64px);white-space:normal;padding:12px 14px;border-radius:6px;cursor:default;font-size:13px;line-height:1.7;margin-left:0;text-align:left}.ai-mark.open .ai-chip{display:block}.care-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.care-prompt-title{font-size:13px;line-height:1.5;font-weight:600;color:#8b590b}.care-prompt-copy{flex:0 0 auto;padding:2px 9px;border:1px solid #edc578;border-radius:4px;background:#fff;color:#9b680e;line-height:20px;font-size:12px;cursor:pointer}.care-prompt-copy:hover{background:#fffaf0}.care-prompt-text{display:block;color:#665b46;font-size:13px;line-height:1.8;user-select:text}
 </style>
 </head>
 <body>
-<header class="topbar"><span>信息</span><button class="close" aria-label="关闭" data-notice="当前为独立页面，可关闭浏览器标签页退出">×</button></header>
+
+<header class="topnav">
+  <div class="brand">门诊医生工作站 <span class="caret">▾</span></div>
+  <nav class="menu"><span>门诊候诊</span><span>体检候诊</span><span>DMS预约</span><span>我的看诊</span><span>医嘱执行</span><span>择期跟进</span><span class="more">···</span></nav>
+  <div class="right">
+    <span class="ic" title="通知">🔔</span><span class="ic" title="全屏">⛶</span><span class="ic" title="翻译">文A</span><span class="ic" title="网络">📶</span><span class="ic" title="助手">🤖</span>
+    <span class="user"><span class="avatar">👤</span>超级管理员&nbsp;<span style="opacity:.9">深圳会展医疗中心</span></span>
+  </div>
+</header>
+
+<div class="doctabs">
+  <span class="dtab">首页</span>
+  <span class="dtab active">患者全局检索 <i>×</i></span>
+</div>
+
+<div class="pagebar"><span class="t">病人详细资料-测试会员卡</span><span class="x">✕</span></div>
+
 <main class="page">
-<div class="watermarks" aria-hidden="true"></div>
-<div class="content">
-<div class="breadcrumb"><span>健康管理</span><span>/</span><span>内科及胃肠镜</span><span>/</span><b>详情</b></div>
-<section aria-labelledby="customer-heading">
-<div class="customer-title"><h1 id="customer-heading">客户信息</h1><button class="small-button" data-notice="HMS 入口待接入">打开 HMS &gt;</button><button class="small-button teal" data-notice="EMR 入口待接入">打开 EMR &gt;</button><button class="small-button" id="moreInfo">更多客户信息 &gt;</button></div>
-<div class="info-grid">
-<div class="field">姓名：--</div><div class="field">性别：女</div><div class="field">今日年龄：41岁3个月16天</div><div class="field">矫正年龄：无</div><div class="field">遗传身高：- <button class="link" data-notice="遗传身高计算功能待接入">计算</button></div>
-<div class="field">档案号：MRM13918<button class="copy" aria-label="复制档案号" id="copy"></button></div><div class="field">生日：1985-08-18</div><div class="field">是否足月：<span id="termValue">未提供</span><button class="link" data-edit="是否足月">修改</button></div><div class="field">胎龄：<span id="gestationValue">-</span><button class="link" data-edit="胎龄">修改</button></div><div class="field">头围平均标准分（父母）：- <button class="link" data-notice="头围标准分计算功能待接入">计算</button></div>
-</div></section>
-<div class="nav-row"><nav class="tabs" aria-label="健康档案导航"></nav><button class="primary todo" data-notice="健康 Todo 发放功能待接入">发放健康Todo</button></div>
-<section id="followupView" class="followup-view" aria-label="智能画像工作区"><div class="followup-split"><section class="followup-pane archive-pane" aria-label="当前用户档案" tabindex="0"><header class="archive-heading"><strong>当前用户档案</strong></header><section class="archive-card weight-trajectory-card"><div class="weight-card-heading"><div class="weight-title-with-legend"><h3>1. 体重轨迹</h3><div class="medication-day-legend" aria-label="用药日图例"><span><i class="day-dot planned-day" aria-hidden="true"></i>约定打药日</span><span><i class="day-dot actual-day" aria-hidden="true"></i>实际用药日</span></div></div><div class="weight-heading-readings"><span class="weight-target-inline">当前体重：<strong>82.4</strong> kg</span><span class="weight-target-inline">目标体重：<strong>70</strong> kg</span></div></div><div class="trajectory combined-trajectory"><div class="trajectory-scroll" tabindex="0" aria-label="体重与BMI轨迹，可左右滚动查看"><div class="trajectory-chart-row"><svg class="trajectory-y-axis" viewBox="0 0 60 300" aria-label="体重纵轴，单位kg"><rect width="42" height="220" fill="white"/><text x="30" y="16" text-anchor="end" font-size="1rem" fill="#84909f">kg</text><line x1="40" x2="40" y1="42" y2="150" stroke="#ccd5df"/><text x="32" y="45.0" text-anchor="end" font-size="1rem" fill="#8995a4">86.5</text><text x="32" y="81.0" text-anchor="end" font-size="1rem" fill="#8995a4">85</text><text x="32" y="117.0" text-anchor="end" font-size="1rem" fill="#8995a4">83.5</text><text x="32" y="153.0" text-anchor="end" font-size="1rem" fill="#8995a4">82</text></svg><svg class="trajectory-plot" viewBox="0 0 1080 300" role="img" aria-label="每日体重波动趋势，仅标注首诊及每周体重和BMI"><line x1="0" x2="1060" y1="42.0" y2="42.0" stroke="#edf1f6"/><line x1="0" x2="1060" y1="78.0" y2="78.0" stroke="#edf1f6"/><line x1="0" x2="1060" y1="114.0" y2="114.0" stroke="#edf1f6"/><line x1="0" x2="1060" y1="150.0" y2="150.0" stroke="#edf1f6"/><polyline points="45,54.0 73,54.0 101,61.2 129,63.6 157,61.2 185,68.4 213,70.8 241,73.2 269,75.6 297,80.4 325,78.0 353,78.0 381,85.2 409,85.2 437,87.6 465,92.4 493,97.2 521,97.2 549,102.0 577,109.2 605,109.2 633,114.0 661,116.4 689,118.8 717,116.4 745,121.2 773,126.0 801,123.6 829,126.0 857,130.8 885,128.4 913,128.4 941,138.0 969,135.6 997,135.6 1025,140.4" stroke="#1890ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle class="daily-weight-point" cx="45" cy="54.0" r="2.3" fill="#1890ff" stroke="#1890ff" stroke-width="1.4"><title>2026-10-30：86.0 kg，BMI 29.8</title></circle><text x="45" y="11" text-anchor="middle" fill="#1890ff" font-size="1rem" font-weight="400">86.0 kg</text><text x="45" y="34" text-anchor="middle" fill="#17a398" font-size="1rem" font-weight="400">BMI 29.8</text><text x="45" y="194" text-anchor="middle" fill="#84909f" font-size="1rem">首诊</text><text x="45" y="220" text-anchor="middle" fill="#84909f" font-size="1rem">10-30</text><text x="45" y="246" text-anchor="middle" fill="#84909f" font-size="1rem">剂量：2.5mg/周</text><text x="45" y="272" text-anchor="middle" fill="#84909f" font-size="1rem">替尔泊肽</text><circle class="daily-weight-point" cx="73" cy="54.0" r="3.5" fill="#f5b800" stroke="#f5b800" stroke-width="1.4"><title>2026-10-31：86.0 kg，BMI 29.8</title></circle><circle class="daily-weight-point" cx="101" cy="61.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-01：85.7 kg，BMI 29.7</title></circle><circle class="daily-weight-point" cx="129" cy="63.6" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-02：85.6 kg，BMI 29.6</title></circle><circle class="daily-weight-point" cx="157" cy="61.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-03：85.7 kg，BMI 29.7</title></circle><circle class="daily-weight-point" cx="185" cy="68.4" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-04：85.4 kg，BMI 29.6</title></circle><circle class="daily-weight-point" cx="213" cy="70.8" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-05：85.3 kg，BMI 29.5</title></circle><circle class="daily-weight-point" cx="241" cy="73.2" r="2.3" fill="#1890ff" stroke="#1890ff" stroke-width="1.4"><title>2026-11-06：85.2 kg，BMI 29.5</title></circle><text x="241" y="30.2" text-anchor="middle" fill="#1890ff" font-size="1rem" font-weight="400">85.2 kg</text><text x="241" y="53.2" text-anchor="middle" fill="#17a398" font-size="1rem" font-weight="400">BMI 29.5</text><text x="241" y="194" text-anchor="middle" fill="#84909f" font-size="1rem">W1</text><text x="241" y="220" text-anchor="middle" fill="#84909f" font-size="1rem">11-06</text><text x="241" y="246" text-anchor="middle" fill="#84909f" font-size="1rem">剂量：2.5mg/周</text><text x="241" y="272" text-anchor="middle" fill="#84909f" font-size="1rem">替尔泊肽</text><circle class="daily-weight-point" cx="269" cy="75.6" r="3.5" fill="#f5b800" stroke="#f5b800" stroke-width="1.4"><title>2026-11-07：85.1 kg，BMI 29.4</title></circle><circle class="daily-weight-point" cx="297" cy="80.4" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-08：84.9 kg，BMI 29.4</title></circle><circle class="daily-weight-point" cx="325" cy="78.0" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-09：85.0 kg，BMI 29.4</title></circle><circle class="daily-weight-point" cx="353" cy="78.0" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-10：85.0 kg，BMI 29.4</title></circle><circle class="daily-weight-point" cx="381" cy="85.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-11：84.7 kg，BMI 29.3</title></circle><circle class="daily-weight-point" cx="409" cy="85.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-12：84.7 kg，BMI 29.3</title></circle><circle class="daily-weight-point" cx="437" cy="87.6" r="2.3" fill="#1890ff" stroke="#1890ff" stroke-width="1.4"><title>2026-11-13：84.6 kg，BMI 29.3</title></circle><text x="437" y="44.6" text-anchor="middle" fill="#1890ff" font-size="1rem" font-weight="400">84.6 kg</text><text x="437" y="67.6" text-anchor="middle" fill="#17a398" font-size="1rem" font-weight="400">BMI 29.3</text><text x="437" y="194" text-anchor="middle" fill="#84909f" font-size="1rem">W2</text><text x="437" y="220" text-anchor="middle" fill="#84909f" font-size="1rem">11-13</text><text x="437" y="246" text-anchor="middle" fill="#84909f" font-size="1rem">剂量：2.5mg/周</text><text x="437" y="272" text-anchor="middle" fill="#84909f" font-size="1rem">替尔泊肽</text><circle class="daily-weight-point" cx="465" cy="92.4" r="3.5" fill="#f5b800" stroke="#f5b800" stroke-width="1.4"><title>2026-11-14：84.4 kg，BMI 29.2</title></circle><circle class="daily-weight-point" cx="493" cy="97.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-15：84.2 kg，BMI 29.1</title></circle><circle class="daily-weight-point" cx="521" cy="97.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-16：84.2 kg，BMI 29.1</title></circle><circle class="daily-weight-point" cx="549" cy="102.0" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-17：84.0 kg，BMI 29.1</title></circle><circle class="daily-weight-point" cx="577" cy="109.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-18：83.7 kg，BMI 29.0</title></circle><circle class="daily-weight-point" cx="605" cy="109.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-19：83.7 kg，BMI 29.0</title></circle><circle class="daily-weight-point" cx="633" cy="114.0" r="2.3" fill="#1890ff" stroke="#1890ff" stroke-width="1.4"><title>2026-11-20：83.5 kg，BMI 28.9</title></circle><text x="633" y="71" text-anchor="middle" fill="#1890ff" font-size="1rem" font-weight="400">83.5 kg</text><text x="633" y="94" text-anchor="middle" fill="#17a398" font-size="1rem" font-weight="400">BMI 28.9</text><text x="633" y="194" text-anchor="middle" fill="#84909f" font-size="1rem">W3</text><text x="633" y="220" text-anchor="middle" fill="#84909f" font-size="1rem">11-20</text><text x="633" y="246" text-anchor="middle" fill="#84909f" font-size="1rem">剂量：2.5mg/周</text><text x="633" y="272" text-anchor="middle" fill="#84909f" font-size="1rem">替尔泊肽</text><circle class="daily-weight-point" cx="661" cy="116.4" r="3.5" fill="#f5b800" stroke="#f5b800" stroke-width="1.4"><title>2026-11-21：83.4 kg，BMI 28.9</title></circle><circle class="daily-weight-point" cx="689" cy="118.8" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-22：83.3 kg，BMI 28.8</title></circle><circle class="daily-weight-point" cx="717" cy="116.4" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-23：83.4 kg，BMI 28.9</title></circle><circle class="daily-weight-point" cx="745" cy="121.2" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-24：83.2 kg，BMI 28.8</title></circle><circle class="daily-weight-point" cx="773" cy="126.0" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-25：83.0 kg，BMI 28.7</title></circle><circle class="daily-weight-point" cx="801" cy="123.6" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-26：83.1 kg，BMI 28.8</title></circle><circle class="daily-weight-point" cx="829" cy="126.0" r="2.3" fill="#1890ff" stroke="#1890ff" stroke-width="1.4"><title>2026-11-27：83.0 kg，BMI 28.7</title></circle><text x="829" y="83" text-anchor="middle" fill="#1890ff" font-size="1rem" font-weight="400">83.0 kg</text><text x="829" y="106" text-anchor="middle" fill="#17a398" font-size="1rem" font-weight="400">BMI 28.7</text><text x="829" y="194" text-anchor="middle" fill="#84909f" font-size="1rem">W4</text><text x="829" y="220" text-anchor="middle" fill="#84909f" font-size="1rem">11-27</text><text x="829" y="246" text-anchor="middle" fill="#84909f" font-size="1rem">剂量：2.5mg/周</text><text x="829" y="272" text-anchor="middle" fill="#84909f" font-size="1rem">替尔泊肽</text><circle class="daily-weight-point" cx="857" cy="130.8" r="3.5" fill="#f5b800" stroke="#f5b800" stroke-width="1.4"><title>2026-11-28：82.8 kg，BMI 28.7</title></circle><circle class="daily-weight-point" aria-label="实际用药日" cx="885" cy="128.4" r="3.5" fill="white" stroke="#f5b800" stroke-width="1.8"><title>2026-11-29：82.9 kg，BMI 28.7，实际用药日</title></circle><circle class="daily-weight-point" cx="913" cy="128.4" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-11-30：82.9 kg，BMI 28.7</title></circle><circle class="daily-weight-point" cx="941" cy="138.0" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-12-01：82.5 kg，BMI 28.5</title></circle><circle class="daily-weight-point" cx="969" cy="135.6" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-12-02：82.6 kg，BMI 28.6</title></circle><circle class="daily-weight-point" cx="997" cy="135.6" r="2.3" fill="white" stroke="#1890ff" stroke-width="1.4"><title>2026-12-03：82.6 kg，BMI 28.6</title></circle><circle class="daily-weight-point" cx="1025" cy="140.4" r="3.5" fill="#1890ff" stroke="#1890ff" stroke-width="1.4"><title>2026-12-04：82.4 kg，BMI 28.5</title></circle><text x="1025" y="97.4" text-anchor="middle" fill="#1890ff" font-size="1rem" font-weight="800">82.4 kg</text><text x="1025" y="120.4" text-anchor="middle" fill="#17a398" font-size="1rem" font-weight="800">BMI 28.5</text></svg></div></div></div></section><section class="archive-card"><h3>2. 当前病史</h3><div class="archive-table-wrap"><table class="archive-table imported-table current-history-table"><thead><tr><th>当前疾病与用药</th><th>时间</th><th>备注</th></tr></thead><tbody><tr><td><div class="current-disease-name">糖尿病</div><div class="current-disease-medication">盐酸二甲双胍缓释片（格华止）500MG<span class="medication-dose">每次3片，每日一次</span></div></td><td>2024-04-18 起</td><td>最近处方为2026-06-10，每次3片、每日一次；病历另有1 g/d记录</td></tr><tr><td><div class="current-disease-name">多囊卵巢综合征（PCOS）</div><div class="current-disease-medication">二甲双胍；螺内酯曾用</div></td><td>二甲双胍：2024-04-18 起<br>螺内酯：2025-01-11 起</td><td>螺内酯因反复高血钾已停用</td></tr><tr><td><div class="current-disease-name">血脂异常</div><div class="current-disease-medication">未见降脂处方</div></td><td>—</td><td>LDL持续升高，曾拒绝降脂药，FH筛查无阳性发现</td></tr><tr><td><div class="current-disease-name">脂肪肝、肝功能异常</div></td><td>—</td><td>—</td></tr><tr><td><div class="current-disease-name">高尿酸血症</div></td><td>—</td><td>体检尿酸509.39、498 μmol/L</td></tr><tr><td><div class="current-disease-name">高血压病史</div></td><td>—</td><td>体检血压143/93、122/88 mmHg</td></tr></tbody></table></div></section><section class="archive-card"><h3>3. 孕产状态</h3><div class="archive-facts"><div><span>孕产状态</span><b>—</b></div><div><span>孕周</span><b>—</b></div><div><span>预产期 / 分娩日期</span><b>—</b></div></div></section><section class="archive-card"><h3>4. 家族遗传病史</h3><div class="archive-table-wrap"><table class="archive-table family-history"><thead><tr><th>疾病名称</th><th>关系</th><th>备注</th></tr></thead><tbody><tr><td>心脏相关事件</td><td>弟弟</td><td>20多岁</td></tr><tr><td>中风</td><td>其他家人</td><td>—</td></tr></tbody></table></div></section><section class="archive-card"><h3>5. 处方历史</h3><div class="archive-table-wrap"><table class="archive-table imported-table "><thead><tr><th>开始时间</th><th>渠道</th><th>处方内容</th><th>疗程</th><th>数量</th></tr></thead><tbody><tr data-prescription-id="simulated-first-20261030" data-simulated="true"><td>2026-10-30<span class="first-visit-label">减重首诊</span></td><td><select class="channel-select" aria-label="处方历史渠道"><option selected>门诊</option><option>线上问诊</option><option>心理咨询</option></select></td><td>替尔泊肽注射液<div class="prescription-detail">2.5 mg，每周一次</div></td><td>1月</td><td>1支</td></tr><tr><td>2026-06-10 15:37:54</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">3片；每日一次</div></td><td>3月</td><td>270</td></tr><tr><td>2026-03-24 11:12:12</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">3片；每日一次</div></td><td>2月</td><td>180</td></tr><tr><td>2025-12-16 11:23:50</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每日两次</div></td><td>1月</td><td>120</td></tr><tr><td>2025-12-16 11:21:12</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每日两次</div></td><td>1月</td><td>120</td></tr><tr><td>2025-09-13 10:47:53</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每日两次</div></td><td>15天</td><td>60</td></tr><tr><td>2025-09-13 10:46:45</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每日两次</div></td><td>15天</td><td>60</td></tr><tr><td>2025-06-21 11:49:51</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每晚一次</div></td><td>2月</td><td>120</td></tr><tr><td>2025-03-29 13:04:17</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每晚一次</div></td><td>2月</td><td>120</td></tr><tr><td>2025-03-29 13:04:17</td><td>门诊</td><td>螺内酯片（杭州民生）20MG<div class="prescription-detail">1.0片；每日两次</div></td><td>56天</td><td>112</td></tr><tr><td>2025-01-11 12:53:43</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每晚一次</div></td><td>2月</td><td>120</td></tr><tr><td>2025-01-11 12:53:43</td><td>门诊</td><td>螺内酯片（杭州民生）20MG<div class="prescription-detail">1.0片；每日两次</div></td><td>56天</td><td>112</td></tr><tr><td>2025-01-02 11:58:40</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每晚一次</div></td><td>1月</td><td>60</td></tr><tr><td>2024-12-05 13:40:05</td><td>线上问诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每晚一次</div></td><td>2月</td><td>120</td></tr><tr><td>2024-05-23 11:22:06</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每晚一次</div></td><td>2月</td><td>120</td></tr><tr><td>2024-04-18 10:37:19</td><td>门诊</td><td>盐酸二甲双胍缓释片（格华止）500MG*30片<div class="prescription-detail">2片；每晚一次</div></td><td>40天</td><td>90</td></tr><tr><td>2023-02-26 16:59:49</td><td>门诊</td><td>洛索洛芬钠贴剂（乐松）50MG*3贴<div class="prescription-detail">1贴；每日一次</div></td><td>3天</td><td>3</td></tr><tr><td>2023-02-26 16:58:43</td><td>门诊</td><td>酮洛芬凝胶（法斯通）0.025G/G*20G<div class="prescription-detail">SL(适量)管；每日两次</div></td><td>7天</td><td>1</td></tr></tbody></table></div></section><section class="archive-card"><h3>6. 就诊记录</h3><p class="archive-note">医美、齿科、眼科、耳鼻喉科、皮肤科就诊信息不包含</p><div class="archive-table-wrap"><table class="archive-table imported-table visit-records-table"><thead><tr><th>就诊时间</th><th>渠道</th><th>主诉</th><th>病史</th><th>诊疗计划</th></tr></thead><tbody><tr data-visit-id="simulated-first-20261030" data-simulated="true"><td>2026-10-30<span class="first-visit-label">减重首诊</span></td><td><select class="channel-select" aria-label="就诊记录渠道"><option selected>门诊</option><option>线上问诊</option><option>心理咨询</option></select></td><td>体重管理</td><td>首诊BMI：29.8 kg/m²。</td><td>开方：替尔泊肽 2.5 mg。</td></tr><tr data-visit-id="7590966"><td>—</td><td>门诊</td><td>胸痛2天</td><td>患者主诉近两日偶有左侧胸痛，性质难以描述。不影响正常生活。糖尿病，PCOS，肥胖，目前口服二甲双胍缓释片1g/d。平素月经基本规律，偶有周期延长的情况，约1年1次。胸痛与月经周期无明显相关性。未做过宫颈筛查。肝功能持续异常，已筛查乙肝，丙肝，自身免疫性肝炎等，无阳性发现，监测肝功能1年无明显改善。过去3-5年曾因为过敏，COVID等原因，间断使用皮质激素，每次数周；目前使用维生素等补充剂，均为正规品牌。无喝草药茶等习惯。</td><td>1，完善心电图，乳腺超声。2，肝功能异常，予完善腹部超声筛查肝胆问题。3，建议妇科看诊完善相关筛查。</td></tr><tr data-visit-id="7617318"><td>2025-01-02 11:30:00</td><td>门诊</td><td>糖尿病，脂肪肝复诊</td><td>糖尿病，PCOS，肥胖，目前口服二甲双胍缓释片1g/d。肝功能持续异常，已筛查乙肝，丙肝，自身免疫性肝炎等，无阳性发现，监测肝功能1年无明显改善。过去3-5年曾因为过敏，COVID等原因，间断使用皮质激素，每次数周；目前使用维生素等补充剂，均为正规品牌。无喝草药茶等习惯。</td><td>1，予复查肝功能，同时排查甲肝，戊肝，Wilson病等肝功能异常相关指标。2，补充二甲双胍。</td></tr><tr data-visit-id="7617358"><td>—</td><td>门诊</td><td>糖尿病，肝功能异常复诊</td><td>糖尿病，PCOS，肥胖，目前口服二甲双胍缓释片1g/d。平素月经基本规律，偶有周期延长的情况，约1年1次。伴有脱发。肝功能持续异常，已筛查乙肝，丙肝，自身免疫性肝炎等，无阳性发现，监测肝功能1年无明显改善。过去3-5年曾因为过敏，COVID等原因，间断使用皮质激素，每次数周；目前使用维生素等补充剂，均为正规品牌。无喝草药茶等习惯。兄弟42岁时心脏病去世。不吸烟，社交饮酒。</td><td>1，完善代谢相关筛查：血糖+胰岛素，血脂，尿微量白蛋白，甲功，雄激素水平等。</td></tr><tr data-visit-id="7659330"><td>2025-01-11 12:10:00</td><td>门诊</td><td>糖尿病，肝功能异常复诊。</td><td>糖尿病，PCOS，肥胖，1周余前完善检查，仍有明显空腹胰岛素升高，嘱二甲双胍加量至1g bid。平素月经基本规律，偶有周期延长的情况，约1年1次；伴有脱发。10年前曾口服Ginette 35+螺内酯治疗PCOS，自觉副作用严重，恶心不适，体重增加等，拒绝继续COC治疗。近期诉间断有胸痛症状。1周前完善代谢相关检查，LDL超过4.9。肝功能持续异常，已筛查病因，暂无阳性发现。血常规提示：白细胞总数，淋巴细胞计数升高；回顾病史，24年3月淋巴细胞亦升高。自觉颈部可触及淋巴结肿大。</td><td>1，反复胸痛症状，结合糖尿病，严重高脂血症病史，建议完善冠脉增强CT，排查冠心病。2，淋巴细胞高，伴有肝功能异常，暂不能除外血液系统疾病，完善颈部淋巴结超声，必要时血液科会诊。3，糖尿病，伴胰岛素抵抗，高胰岛素血症，二甲双胍已加量至1g bid（每日4片），予补充药品。4，PCOS，伴有明显雄激素水平升高，考虑目前月经周期基本规律，但仍有脱发表现，予螺内酯40mg/天起始改善高雄激素状态。2个月后复查肝功能，血脂，血钾等情况。</td></tr><tr data-visit-id="7848095"><td>—</td><td>门诊</td><td>糖尿病，肝功能异常复诊。</td><td>糖尿病，PCOS，肥胖，1周余前完善检查，仍有明显空腹胰岛素升高，嘱二甲双胍加量至1g bid。平素月经基本规律，偶有周期延长的情况，约1年1次；伴有脱发。10年前曾口服Ginette 35+螺内酯治疗PCOS，自觉副作用严重，恶心不适，体重增加等，拒绝继续COC治疗。近期诉间断有胸痛症状。1周前完善代谢相关检查，LDL超过4.9。肝功能持续异常，已筛查病因，暂无阳性发现。血常规提示：白细胞总数，淋巴细胞计数升高；回顾病史，24年3月淋巴细胞亦升高。自觉颈部可触及淋巴结肿大。</td><td>1，反复胸痛症状，结合糖尿病，严重高脂血症病史，建议完善冠脉增强CT，排查冠心病。2，淋巴细胞高，伴有肝功能异常，暂不能除外血液系统疾病，完善颈部淋巴结超声，必要时血液科会诊。3，糖尿病，伴胰岛素抵抗，高胰岛素血症，二甲双胍已加量至1g bid（每日4片），予补充药品。4，PCOS，伴有明显雄激素水平升高，考虑目前月经周期基本规律，但仍有脱发表现，予螺内酯40mg/天起始改善高雄激素状态。2个月后复查肝功能，血脂，血钾等情况。</td></tr><tr data-visit-id="4509028"><td>2023-02-26 14:50:00</td><td>门诊</td><td>左侧胸痛，背痛3天</td><td>3天前开始出现左侧胸痛，为左侧乳房下方，为针扎样疼痛，持续数秒。后续出现背痛，背痛位于肩胛骨旁，背痛逐渐缓解。自觉左侧上肢沉重感，沉重感消失后自觉无力。2天前有过恶心呕吐，当时呕吐胃内容物一次。无心慌，无呼吸困难，无鼻塞流涕，无咽痛，无咳嗽。无其他特殊不适。弟弟20多岁heart shock其他家人有中风史。</td><td>1.完善心彩超，心电图检查评估心脏情况。考虑到有呕吐等可能提示病毒感染症状，且疼痛放射至左侧上肢，需排除心肌炎，完善肌钙蛋白检查。完善血脂和血糖检查评估心血管疾病风险。2.先给予局部对症处理。3.随访观察，如症状持续加重，或出现新发症状，建议及时就诊再评估。</td></tr><tr data-visit-id="7948354"><td>—</td><td>门诊</td><td>糖尿病，肝功能异常复诊。</td><td>糖尿病，PCOS，肥胖，1周余前完善检查，仍有明显空腹胰岛素升高，嘱二甲双胍加量至1g bid。平素月经基本规律，偶有周期延长的情况，约1年1次；伴有脱发。10年前曾口服Ginette 35+螺内酯治疗PCOS，自觉副作用严重，恶心不适，体重增加等，拒绝继续COC治疗。近期诉间断有胸痛症状。1周前完善代谢相关检查，LDL超过4.9。肝功能持续异常，已筛查病因，暂无阳性发现。血常规提示：白细胞总数，淋巴细胞计数升高；回顾病史，24年3月淋巴细胞亦升高。自觉颈部可触及淋巴结肿大。</td><td>1，反复胸痛症状，结合糖尿病，严重高脂血症病史，建议完善冠脉增强CT，排查冠心病。2，淋巴细胞高，伴有肝功能异常，暂不能除外血液系统疾病，完善颈部淋巴结超声，必要时血液科会诊。3，糖尿病，伴胰岛素抵抗，高胰岛素血症，二甲双胍已加量至1g bid（每日4片），予补充药品。4，PCOS，伴有明显雄激素水平升高，考虑目前月经周期基本规律，但仍有脱发表现，予螺内酯40mg/天起始改善高雄激素状态。2个月后复查肝功能，血脂，血钾等情况。</td></tr><tr data-visit-id="8112476"><td>—</td><td>门诊</td><td>取消病历</td><td>取消病历</td><td>取消病历</td></tr><tr data-visit-id="8112481"><td>2025-03-29 10:50:00</td><td>门诊</td><td>糖尿病，肝功能异常复诊</td><td>已完成冠脉CTA（-），钙化积分0分。目前规律口服二甲双胍1g bid，螺内酯40mg/d甲状腺结节TIRADS 4类LDL超过4.9，与客户沟通启动降脂治疗，暂不接受，希望饮食控制，并评估高脂血症的原因。</td><td>1，复查血常规，肝功能，血脂，血钾等。2，复查甲状腺超声3，患者LDL持续升高，超过4.9，需考虑家族性高胆固醇血症，建议完善相关基因检查明确诊断。</td></tr><tr data-visit-id="8537229"><td>—</td><td>门诊</td><td>糖尿病，肝功能异常复诊。</td><td>糖尿病，PCOS，肥胖，1周余前完善检查，仍有明显空腹胰岛素升高，嘱二甲双胍加量至1g bid。平素月经基本规律，偶有周期延长的情况，约1年1次；伴有脱发。10年前曾口服Ginette 35+螺内酯治疗PCOS，自觉副作用严重，恶心不适，体重增加等，拒绝继续COC治疗。近期诉间断有胸痛症状。已完善代谢相关检查，LDL超过4.9。肝功能持续异常，已筛查病因，暂无阳性发现。</td><td>1，反复胸痛症状，结合糖尿病，严重高脂血症病史，建议完善冠脉增强CT，排查冠心病。2，淋巴细胞高，伴有肝功能异常，暂不能除外血液系统疾病，完善颈部淋巴结超声，必要时血液科会诊。3，糖尿病，伴胰岛素抵抗，高胰岛素血症，二甲双胍已加量至1g bid（每日4片），予补充药品。4，PCOS，伴有明显雄激素水平升高，考虑目前月经周期基本规律，但仍有脱发表现，予螺内酯40mg/天起始改善高雄激素状态。</td></tr><tr data-visit-id="8662068"><td>—</td><td>门诊</td><td>高脂血症复诊</td><td>LDL超过4.9，考虑家族性高胆固醇血症。</td><td>完善基因检测，评估血脂升高的病因。</td></tr><tr data-visit-id="8662156"><td>—</td><td>门诊</td><td>复诊</td><td>糖尿病，PCOS确诊，目前二甲双胍1g bid口服。高雄激素水平，口服螺内酯40mg/d降雄治疗，3月复查因血钾升高，暂时停用螺内酯。白细胞升高，淋巴细胞升高为主，伴有肝功能异常，淋巴结肿大；血液科会诊建议完善T淋巴细胞亚群，必要时完善腹部淋巴结超声进一步评估。入睡困难，每天需1-2小时入睡，近2周加重，每日需2小时入睡，睡眠可维持5-6小时。</td><td>1，复查血常规，肝肾功能，电解质，血糖，胰岛素，血脂，甲状腺功能等指标。2，完善T淋巴细胞亚群。3，建议预约郭慧凝医生，评估睡眠情况。</td></tr><tr data-visit-id="8662191"><td>2025-06-21 10:10:00</td><td>门诊</td><td>糖尿病，肝功能异常复诊</td><td>目前规律口服二甲双胍1g/d，螺内酯已暂时停用。</td><td>1，补充二甲双胍。</td></tr><tr data-visit-id="8728423"><td>—</td><td>门诊</td><td>糖尿病，肝功能异常复诊。</td><td>糖尿病，PCOS，肥胖，1周余前完善检查，仍有明显空腹胰岛素升高，嘱二甲双胍加量至1g bid。平素月经基本规律，偶有周期延长的情况，约1年1次；伴有脱发。10年前曾口服Ginette 35+螺内酯治疗PCOS，自觉副作用严重，恶心不适，体重增加等，拒绝继续COC治疗。近期诉间断有胸痛症状。已完善代谢相关检查，LDL超过4.9。肝功能持续异常，已筛查病因，暂无阳性发现。</td><td>1，反复胸痛症状，结合糖尿病，严重高脂血症病史，建议完善冠脉增强CT，排查冠心病。2，淋巴细胞高，伴有肝功能异常，暂不能除外血液系统疾病，完善颈部淋巴结超声，必要时血液科会诊。3，糖尿病，伴胰岛素抵抗，高胰岛素血症，二甲双胍已加量至1g bid（每日4片），予补充药品。4，PCOS，伴有明显雄激素水平升高，考虑目前月经周期基本规律，但仍有脱发表现，予螺内酯40mg/天起始改善高雄激素状态。</td></tr><tr data-visit-id="6021745"><td>—</td><td>门诊</td><td>PCOS复诊</td><td>2020年诊断PCOS月经基本规则，近期自觉左下腹不适</td><td>复查妇科超声</td></tr><tr data-visit-id="9245660"><td>—</td><td>门诊</td><td>糖尿病，肝功能异常复诊</td><td>糖尿病，PCOS，目前规律口服二甲双胍1g/d。口服螺内酯反复出现高血钾，目前停药。血脂异常，已筛查FH无阳性发现。反复沟通降脂药治疗，更倾向使用天然制剂。淋巴细胞升高1年余，T淋巴细胞亚群无明显异常；血液科会诊，建议评估病毒感染性问题。</td><td>1，复查血糖，血脂情况。2，复查血常规，筛查EBV，CMV感染。</td></tr><tr data-visit-id="9245667"><td>2025-09-13 09:30:00</td><td>门诊</td><td>糖尿病复诊</td><td>糖尿病，PCOS，目前规律口服二甲双胍1g/d。口服螺内酯反复出现高血钾，目前停药。血脂异常，已筛查FH无阳性发现。反复沟通降脂药治疗，更倾向使用天然制剂。淋巴细胞升高1年余，T淋巴细胞亚群无明显异常；血液科会诊，建议评估病毒感染性问题。</td><td>1，建议二甲双胍仍加量到2g/d，控制PCOS。</td></tr><tr data-visit-id="9245681"><td>2025-09-13 09:30:00</td><td>门诊</td><td>糖尿病复诊</td><td>糖尿病，PCOS，目前规律口服二甲双胍1g/d。口服螺内酯反复出现高血钾，目前停药。血脂异常，已筛查FH无阳性发现。反复沟通降脂药治疗，更倾向使用天然制剂。淋巴细胞升高1年余，T淋巴细胞亚群无明显异常；血液科会诊，建议评估病毒感染性问题。</td><td>1，建议二甲双胍仍加量到2g/d，控制PCOS。</td></tr><tr data-visit-id="9984561"><td>2025-12-16 11:30:00</td><td>门诊</td><td>糖尿病复诊</td><td>糖尿病，PCOS，目前规律口服二甲双胍1g/d。口服螺内酯反复出现高血钾，目前停药。血脂异常，已筛查FH无阳性发现。反复沟通降脂药治疗，更倾向使用天然制剂。</td><td>1，建议二甲双胍仍加量到2g/d，控制PCOS。</td></tr><tr data-visit-id="9984563"><td>2025-12-16 11:50:00</td><td>门诊</td><td>糖尿病复诊</td><td>糖尿病，PCOS，目前规律口服二甲双胍1g/d。口服螺内酯反复出现高血钾，目前停药。血脂异常，已筛查FH无阳性发现。</td><td>1，建议二甲双胍仍加量到2g/d，控制PCOS。2、随访</td></tr><tr data-visit-id="10722936"><td>2026-03-24 13:30:00</td><td>门诊</td><td>糖尿病复诊</td><td>糖尿病，PCOS，目前规律口服二甲双胍1g/d。口服螺内酯反复出现高血钾，目前停药。血脂异常，已筛查FH无阳性发现。</td><td>1，建议二甲双胍仍加量到2g/d，控制PCOS。2、随访</td></tr><tr data-visit-id="11340482"><td>—</td><td>门诊</td><td>体检发现扁桃体肥大</td><td>体检发现扁桃体肥大，平时偶有咽喉不适感，但不伴反复咽痛，不伴明显鼻塞，不伴鼻涕带血等</td><td>1.继续观察；2.如有反复咽痛，需关注扁桃体情况；3.耳鼻喉随诊。</td></tr><tr data-visit-id="11449556"><td>2026-06-10 16:00:00</td><td>门诊</td><td>糖尿病复诊</td><td>糖尿病，PCOS，目前规律口服二甲双胍1g/d。口服螺内酯反复出现高血钾，目前停药。血脂异常，已筛查FH无阳性发现。</td><td>1，建议二甲双胍仍加量到2g/d，控制PCOS。2、随访</td></tr></tbody></table></div></section><section class="archive-card"><div class="lab-card-heading"><h3>7. 检验数据</h3></div><div class="archive-table-wrap test-time-scroll" tabindex="0" aria-label="检验数据，可左右滑动查看"><table class="archive-table imported-table test-time-matrix"><thead><tr><th>检验项目</th><th>2026-05-20</th><th><div>2026年1月</div></th><th>2025-04-18</th></tr></thead><tbody><tr class="department-group"><td>血常规</td><td></td><td><button type="button" class="report-entry" id="openOriginalReports">纸质体检报告<span id="originalReportCount"></span></button></td><td></td></tr><tr><td>淋巴细胞计数</td><td>3.91*10^9/L</td><td>—</td><td>4.41*10^9/L</td></tr><tr><td>红细胞</td><td>5.18*10^12/L</td><td>—</td><td>—</td></tr><tr><td>血小板压积</td><td>0.328%</td><td>—</td><td>0.287%</td></tr><tr><td>白细胞</td><td>—</td><td>—</td><td>10.51*10^9/L</td></tr><tr><td>单核细胞计数</td><td>—</td><td>—</td><td>0.62*10^9/L</td></tr><tr><td>红细胞分布宽度变异系数</td><td>—</td><td>—</td><td>12%</td></tr><tr class="department-group"><td colspan="4">尿常规</td></tr><tr><td>尿常规</td><td>—</td><td>—</td><td>—</td></tr><tr class="department-group"><td colspan="4">肝功能</td></tr><tr><td>谷草转氨酶(AST)</td><td>—</td><td>—</td><td>63.05U/L</td></tr><tr><td>谷丙转氨酶(ALT)</td><td>—</td><td>—</td><td>184.08U/L</td></tr><tr class="department-group"><td colspan="4">肾功能</td></tr><tr><td>肌酐(Cr)</td><td>—</td><td>—</td><td>108.61μmol/L</td></tr><tr><td>尿酸(UA)</td><td>498μmol/L</td><td>—</td><td>509.39μmol/L</td></tr><tr class="department-group"><td colspan="4">糖代谢</td></tr><tr><td>血糖(GLU)</td><td>5.15mmol/L</td><td>—</td><td>6.42mmol/L</td></tr><tr><td>糖化血红蛋白(A1C)</td><td>5.8%</td><td>—</td><td>7.4%</td></tr><tr class="department-group"><td colspan="4">血脂</td></tr><tr><td>胆固醇(CHOL)</td><td>5.47mmol/L</td><td>—</td><td>6.33mmol/L</td></tr><tr><td>低密度脂蛋白胆固醇(LDL-CH)</td><td>3.9mmol/L</td><td>—</td><td>5.06mmol/L</td></tr><tr class="department-group"><td colspan="4">甲状腺功能</td></tr><tr><td>促甲状腺素(TSH)</td><td>—</td><td>—</td><td>—</td></tr><tr class="department-group"><td colspan="4">肿瘤标志物</td></tr><tr><td>甲胎蛋白(AFP)</td><td>—</td><td>—</td><td>—</td></tr><tr class="department-group"><td colspan="4">幽门螺杆菌检测</td></tr><tr><td>碳13尿素呼气试验(UBT)</td><td>—</td><td>—</td><td>—</td></tr><tr class="department-group"><td colspan="4">乙肝血清学</td></tr><tr><td>乙肝两对半定性</td><td>均为阴性</td><td>—</td><td>均为阴性</td></tr><tr class="department-group"><td colspan="4">生命体征</td></tr><tr><td>心率</td><td>62 次/分</td><td>—</td><td>80 次/分</td></tr><tr><td>身高</td><td>157.9 cm</td><td>—</td><td>157.6 cm</td></tr><tr><td>血压</td><td>122/88 mmHg</td><td>—</td><td>143/93 mmHg</td></tr><tr><td>体温</td><td>36.8 ℃</td><td>—</td><td>—</td></tr><tr><td>腰围</td><td>83.7 cm</td><td>—</td><td>—</td></tr><tr><td>血氧饱和度</td><td>100 %</td><td>—</td><td>96 %</td></tr><tr class="department-group"><td colspan="4">超声</td></tr><tr><td>甲状腺及淋巴结彩超</td><td>甲状腺右侧叶近峡部囊实性结节TI-RADS分类 4a类（较前对比有所变化，实性转为囊实性，实性部分未见明显增大）<br>双侧颈部II、III区未见异常肿大淋巴结声像。</td><td>—</td><td>—</td></tr><tr><td>乳腺及腋窝淋巴结彩超</td><td>右侧乳腺内囊性结节，BI-RADS 2类<br>双侧腋窝未见明显异常淋巴结声像。</td><td>—</td><td>—</td></tr><tr><td>肝胆胰脾双肾彩超</td><td>脂肪肝<br>胆胰脾双肾未见明显异常。</td><td>—</td><td>肝大，脂肪肝；<br>胆胰脾双肾未见明显异常。</td></tr><tr class="department-group"><td colspan="4">影像检查</td></tr><tr><td>胸部正位片</td><td>双肺及心、膈未见异常。</td><td>—</td><td>胸片示心肺未见明显异常。</td></tr><tr class="department-group"><td colspan="4">心电图</td></tr><tr><td>心电图（12导联）</td><td>—</td><td>—</td><td>1.窦性心律<br>2.T波低平(I,II,aVL,V5,V6)</td></tr></tbody></table></div><details class="import-details remaining-exams"><summary>其他检查记录</summary><div class="import-detail-body"><div class="archive-table-wrap"><table class="archive-table imported-table department-tests"><thead><tr><th>检验项目</th><th>检验日期</th><th>结果</th><th>报告说明</th></tr></thead><tbody><tr class="department-group"><td colspan="4">眼科</td></tr><tr><td>左眼矫正视力</td><td>2026-11-13</td><td>0.5</td><td>—</td></tr><tr><td>右眼眼压</td><td>2026-11-13</td><td>16.3 mmHg</td><td>—</td></tr><tr><td>左眼眼压</td><td>2026-11-13</td><td>15.7 mmHg</td><td>—</td></tr><tr><td>右眼矫正视力</td><td>2026-11-13</td><td>0.9</td><td>—</td></tr><tr class="department-group"><td colspan="4">皮肤科</td></tr><tr><td>皮肤查体</td><td>2026-11-13</td><td>胸前区可见疤痕，靠近胸骨，右侧</td><td>—</td></tr><tr class="department-group"><td colspan="4">齿科</td></tr><tr><td>菌斑软垢多</td><td>2026-11-13</td><td>口腔检查发现菌斑软垢多</td><td>—</td></tr><tr><td>牙石</td><td>2026-11-13</td><td>口腔检查发现较多牙石</td><td>—</td></tr><tr><td>色素沉着</td><td>2026-11-13</td><td>口腔检查发现牙面色素沉着</td><td>—</td></tr><tr><td>食物嵌塞</td><td>2026-11-13</td><td>口腔检查发现食物嵌塞</td><td>—</td></tr><tr><td>牙周炎</td><td>2026-11-13</td><td>口腔检查发现牙龈牙周炎</td><td>—</td></tr></tbody></table></div></div></details></section></section><section class="followup-pane assistant-pane" aria-label="套餐详情、疗程问卷与沟通记录" tabindex="0"><div class="assistant-canvas"><section class="archive-card followup-detail-card stage-summary" aria-labelledby="stage-summary-title"><h3 id="stage-summary-title">本阶段总结</h3><dl class="stage-summary-list"><div><dt>目前计划的方案</dt><dd>替尔泊肽 5 mg/周</dd></div><div><dt>上一周期用药方案</dt><dd>替尔泊肽 2.5 mg/周</dd></div><div><dt>用户的最新情况</dt><dd>用药后食欲下降维持3–5天，容易饱；出现恶心、间断乏力／头晕。不适明显但可以忍受，对减重速度满意，本期心理状态有点吃力。</dd></div><div><dt>补充信息</dt><dd>没有新增情况</dd></div></dl></section><section class="archive-card followup-detail-card" aria-labelledby="latest-questionnaire"><h3 id="latest-questionnaire">问卷信息</h3><div class="archive-table-wrap"><table class="archive-table imported-table questionnaire-info"><thead><tr><th>时间</th><th>问卷类型</th><th>问卷关键词</th></tr></thead><tbody><tr data-simulated="true"><td><time>2026-12-04 10:10</time></td><td>随访</td><td><ul class="questionnaire-conclusions"><li>用药后食欲下降维持3–5天。</li><li>近期用药后身体不适：乏力／头晕。</li><li>最难受时：明显不适，可以忍受。</li><li>不适持续情况：断断续续，时好时坏。</li><li>近期新用药、药物调整、新诊断及孕产相关变化：以上都没有。</li><li>对目前减重速度：满意。</li><li class="questionnaire-supplement" title="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。" data-input-placeholder="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。">补充：用药后有些头晕，希望医生评估是否与用药有关。</li></ul></td></tr><tr data-simulated="true"><td><time>2026-12-01 10:05</time></td><td>月报</td><td><ul class="questionnaire-conclusions"><li>本期身体反应：其他不适。</li><li>心理状态：有点吃力。</li></ul></td></tr><tr data-simulated="true"><td><time>2026-11-18 14:30</time></td><td>随访</td><td><ul class="questionnaire-conclusions"><li>用药后食欲下降维持3–5天。</li><li>近期用药后身体不适：没有不适。</li><li>近期新用药、药物调整、新诊断及孕产相关变化：以上都没有。</li><li>对目前减重速度：满意。</li><li class="questionnaire-supplement" title="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。" data-input-placeholder="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。">补充：希望继续保持目前的饮食、运动习惯。</li></ul></td></tr><tr data-simulated="true"><td><time>2026-11-01 09:20</time></td><td>月报</td><td><ul class="questionnaire-conclusions"><li>本期身体反应：没有明显反应。</li><li>心理状态：状态很好。</li></ul></td></tr><tr data-simulated="true"><td><time>2026-10-01 10:15</time></td><td>月报</td><td><ul class="questionnaire-conclusions"><li>本期身体反应：轻微恶心或饱胀。</li><li>心理状态：还算顺利。</li></ul></td></tr><tr data-simulated="true"><td><time>2026-09-01 09:30</time></td><td>首诊</td><td><ul class="questionnaire-conclusions"><li>既往情况：血压偏高、糖尿病／血糖偏高、血脂偏高、尿酸偏高、脂肪肝、多囊卵巢综合征／月经不调。</li><li>本人及直系亲属甲状腺髓样癌或2型多发性内分泌腺瘤病史：选择“没有”。</li><li>备孕、怀孕或哺乳：选择“否”。</li><li>补充：曾通过饮食控制减重后反弹；希望逐步减重，担心治疗后的胃肠不适；未报告已知药物过敏。</li></ul></td></tr></tbody></table></div></section><section class="archive-card followup-detail-card" aria-labelledby="latest-communication"><h3 id="latest-communication">最新沟通记录（模拟）</h3><article class="chat-entry" data-simulated="true"><div class="chat-meta"><time>2026-12-07 09:28:00</time><span>群内用户</span></div><div class="source-prose">现在瘦得挺好的，能保持这个速度就行。</div></article><article class="chat-entry" data-simulated="true"><div class="chat-meta"><time>2026-12-07 09:22:00</time><span>护士</span></div><div class="source-prose">我帮您问问医生，先别自己减量。</div></article><article class="chat-entry" data-simulated="true"><div class="chat-meta"><time>2026-12-07 09:18:00</time><span>群内用户</span></div><div class="source-prose">有点难受，要不要减点量啊？</div></article><article class="chat-entry" data-simulated="true"><div class="chat-meta"><time>2026-12-07 09:15:00</time><span>群内用户</span></div><div class="source-prose">这次打完有点恶心，吃两口就饱了。</div></article><article class="chat-entry" data-simulated="true"><div class="chat-meta"><time>2026-12-04 10:08:00</time><span>群内用户</span></div><div class="source-prose">血糖血压还没测过。</div></article><article class="chat-entry" data-simulated="true"><div class="chat-meta"><time>2026-12-04 10:00:00</time><span>群内用户</span></div><div class="source-prose">打完偶尔有点头晕，正常吗？</div></article></section></div></section></div></section><section id="otherView" class="empty hidden"></section>
-</div></main>
-<div class="toast" role="status"></div>
-<dialog id="modal"><div class="modal-head" id="modalTitle"></div><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button class="secondary" id="cancel">关闭</button><button class="primary hidden" id="confirm">保存</button></div></dialog>
+  <div class="watermarks" id="wm"></div>
+  <div class="content">
 
+    <div class="tabs" id="mainTabs">
+      <span data-panel="p-detail">患者详细信息</span>
+      <span data-panel="p-dms">DMS客户信息</span>
+      <span data-panel="p-3">医嘱执行</span>
+      <span data-panel="p-4">择期跟进</span>
+      <span data-panel="p-5">就诊记录</span>
+      <span data-panel="p-6">处方记录</span>
+      <span data-panel="p-7">诊费&amp;操作&amp;商品记录</span>
+      <span data-panel="p-8">医疗背景</span>
+      <span data-panel="p-9">患者附件</span>
+      <span data-panel="p-new" class="active">健康订阅信息</span>
+    </div>
 
-<div class="page-horizontal-scroll" role="region" aria-label="整个页面横向滚动条" tabindex="0"><div></div></div><dialog id="originalReportDialog" class="original-report-dialog" aria-labelledby="originalReportTitle"><header class="original-report-header"><strong id="originalReportTitle">纸质体检报告 · 2026年1月</strong><div class="original-report-actions"><button type="button" class="primary" id="addOriginalReports">添加报告</button><button type="button" class="secondary" id="closeOriginalReports">关闭</button></div></header><div class="original-report-layout"><aside class="original-report-list" aria-label="报告列表"><div id="originalReportItems"></div></aside><section class="original-report-main" aria-label="报告预览"><div class="original-report-toolbar"><span id="originalReportName">请选择报告</span><a id="downloadOriginalReport" class="link hidden">下载原件</a></div><div id="originalReportPreview" class="original-report-preview"><div class="report-preview-empty">暂无原始报告<br><span>添加图片或 PDF 后，可在这里查看</span></div></div></section></div><input id="originalReportInput" type="file" accept="image/*,application/pdf,.pdf" multiple hidden></dialog>
+    <section class="banner">
+      <div class="b-row1">
+        <h1>测试会员卡</h1><span class="en">（Ceshi Huiyanka）</span>
+        <span class="taglink">✏ 编辑客户标签/备注</span>
+        <span class="b-actions">
+          <button class="btn">修改客户信息</button>
+        </span>
+      </div>
+      <div class="b-grid">
+        <div class="arc-row"><span class="lab">档案号：</span><span class="val-b">DVM10047</span><span class="copy">⧉</span></div>
+        <div>性别：男</div>
+        <div>生日：2015-12-01（11岁0个月8天）</div>
+        <div>手机号：18681524160<span class="copy">⧉</span></div>
+        <div>居住地：—— <span class="edit-pen">✏</span></div>
+        <div></div>
+        <div><span style="font-weight:700">Patient id：</span>700000530</div>
+        <div></div><div></div>
+      </div>
+    </section>
+
+    <!-- DMS客户信息 -->
+    <section id="p-dms" class="panel">
+      <div class="subtabs" id="subTabs">
+        <span>会员信息</span><span>当前预约</span><span>历史就诊</span><span>账单记录</span><span>服务留存</span>
+        <span class="active">资产信息</span><span>家庭成员</span><span>备注&amp;客诉&amp;工单</span><span>CRM任务清单</span><span>保险&amp;机构</span><span>企微对接人</span>
+      </div>
+      <div class="card">
+        <h2>卓正自研套餐</h2>
+        <table>
+          <thead><tr><th>名称（点击查看消费详情）</th><th>登记日期</th><th>有效期至</th><th>状态</th><th>余额</th><th>套餐折后价</th><th>操作</th></tr></thead>
+          <tbody><tr><td colspan="7"><div class="empty"><div class="boxicon"></div>暂无数据</div></td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="vouchers">
+          <h2>代金券</h2>
+          <span class="vtab active">全部(0)</span><span class="vtab">严选券(0)</span><span class="vtab">卓正券(0)</span><span class="vtab">微店券(0)</span>
+        </div>
+        <div class="empty" style="padding:40px 0 8px"><div class="boxicon"></div>暂无数据</div>
+      </div>
+    </section>
+
+    <!-- 新页签：默认打开，内容留白待设计 -->
+    <section id="p-new" class="panel active">
+      <div class="domain-section">
+        <div class="domain-title">业务领域</div>
+        <div class="domain-list" id="domainList">
+          <span class="domain-item active">全部</span>
+          <span class="domain-item">减重</span>
+          <span class="domain-item">营养</span>
+          <span class="domain-item">医美</span>
+          <span class="domain-item">儿科</span>
+          <span class="domain-item">皮肤科</span>
+        </div>
+      </div>
+      <div class="health-layout">
+        <nav class="health-nav" id="toolBar">
+          
+          <span class="tool-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c3.2 2.2 3.2 14.8 0 17c-3.2-2.2-3.2-14.8 0-17z"/></svg>用户线上信息</span>
+          <span class="tool-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="5" r="2.3"/><circle cx="19" cy="19" r="2.3"/><path d="M5 7.3 V14 a3 3 0 0 0 3 3 h8.7"/></svg>用户动态追踪</span>
+        </nav>
+        <div class="content-col">
+          <div class="view active" id="view-online"><div id="onlineData">
+  
+    <div class="w-card">
+      <div class="w-card-head"><h3>问卷信息</h3><span class="w-count">共 4 条</span></div>
+
+    <table class="w-table">
+      <thead><tr><th style="width:132px">时间</th><th class="questionnaire-type-heading"><div class="questionnaire-type-heading-inner"><span>问卷类型</span><button type="button" id="questionnaireFilterToggle" class="questionnaire-filter-toggle" aria-label="展开问卷类型筛选" aria-expanded="false" aria-controls="questionnaireFilterMenu"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14l-5.5 6.5V16l-3-1.5v-4z"/></svg></button><div id="questionnaireFilterMenu" class="questionnaire-type-tags" role="group" aria-label="筛选问卷类型" hidden><button type="button" class="questionnaire-type-tag tag-all" data-questionnaire-type="全部" aria-pressed="false">全部</button><button type="button" class="questionnaire-type-tag tag-initial" data-questionnaire-type="首诊" aria-pressed="false">首诊</button><button type="button" class="questionnaire-type-tag tag-followup" data-questionnaire-type="随访" aria-pressed="false">随访</button><button type="button" class="questionnaire-type-tag tag-monthly" data-questionnaire-type="月报" aria-pressed="false">月报</button></div></div></th><th>问卷信息摘要</th></tr></thead>
+      <tbody><tr><td class="questionnaire-date-cell"><span>2026-12-04 10:10</span><a class="questionnaire-original-link" href="https://mis-dev.distinctclinic.com/healthSubscription/customer-management/assessment-reports" target="_blank" rel="noopener noreferrer">查看问卷原文</a></td><td><span class="q-tag">随访</span></td><td><ul class="w-list"><li>用药后食欲下降维持3–5天。</li><li>近期用药后身体不适：乏力／头晕。</li><li>最难受时：明显不适，可以忍受。</li><li>不适持续情况：断断续续，时好时坏。</li><li>近期新用药、药物调整、新诊断及孕产相关变化：以上都没有。</li><li>对目前减重速度：满意。</li><li class="questionnaire-supplement" title="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。" data-input-placeholder="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。">补充：用药后有些头晕，希望医生评估是否与用药有关。</li></ul></td></tr><tr><td class="questionnaire-date-cell"><span>2026-12-01 10:05</span><a class="questionnaire-original-link" href="https://mis-dev.distinctclinic.com/healthSubscription/customer-management/assessment-reports" target="_blank" rel="noopener noreferrer">查看问卷原文</a></td><td><span class="q-tag">月报</span></td><td><ul class="w-list"><li>本期身体反应：其他不适。</li><li>心理状态：有点吃力。</li></ul></td></tr><tr><td class="questionnaire-date-cell"><span>2026-11-18 14:30</span><a class="questionnaire-original-link" href="https://mis-dev.distinctclinic.com/healthSubscription/customer-management/assessment-reports" target="_blank" rel="noopener noreferrer">查看问卷原文</a></td><td><span class="q-tag">随访</span></td><td><ul class="w-list"><li>用药后食欲下降维持3–5天。</li><li>近期用药后身体不适：没有不适。</li><li>近期新用药、药物调整、新诊断及孕产相关变化：以上都没有。</li><li>对目前减重速度：满意。</li><li class="questionnaire-supplement" title="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。" data-input-placeholder="如果有漏针、自行调整剂量、停药想法，或新的血糖数据、饮食运动变化，可以写在这里帮助医生更全面地了解你。">补充：希望继续保持目前的饮食、运动习惯。</li></ul></td></tr><tr><td class="questionnaire-date-cell"><span>2026-09-01 09:30</span><a class="questionnaire-original-link" href="https://mis-dev.distinctclinic.com/healthSubscription/customer-management/assessment-reports" target="_blank" rel="noopener noreferrer">查看问卷原文</a></td><td><span class="q-tag">首诊</span></td><td><ul class="w-list"><li>既往情况：血压偏高、糖尿病／血糖偏高、血脂偏高、尿酸偏高、脂肪肝、多囊卵巢综合征／月经不调。</li><li>本人及直系亲属甲状腺髓样癌或2型多发性内分泌腺瘤病史：选择“没有”。</li><li>备孕、怀孕或哺乳：选择“否”。</li><li>补充：曾通过饮食控制减重后反弹；希望逐步减重，担心治疗后的胃肠不适；未报告已知药物过敏。</li></ul></td></tr></tbody>
+    </table>
+  </div>
+<div class="w-card">
+    <div class="w-card-head"><h3>微信群摘要总结</h3><span class="w-count">共 28 天</span></div>
+    <div class="day-scroll"><div class="day-row"><div class="day-date">2026-12-08</div><div class="day-content"><div class="day-headline">身体与疗效：血糖报告已提交</div><div class="attach-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>血糖监测报告.png（模拟）</div></div></div><div class="day-row"><div class="day-date">2026-12-07</div><div class="day-content"><div class="day-headline">随访跟进：核对余药，提醒甲状腺复诊</div></div></div><div class="day-row"><div class="day-date">2026-11-20</div><div class="day-content"><div class="day-headline">随访跟进：提醒一月后复查甲功</div></div></div><div class="day-row"><div class="day-date">2026-11-17</div><div class="day-content"><div class="day-headline">身体与疗效：甲功异常，讨论加用优甲乐</div></div></div><div class="day-row"><div class="day-date">2026-11-14</div><div class="day-content"><div class="day-headline">生活与诉求：担忧视力风险，已获医生解答</div></div></div><div class="day-row"><div class="day-date">2026-11-10</div><div class="day-content"><div class="day-headline">用药情况：确认续用15mg</div></div></div><div class="day-row"><div class="day-date">2026-11-09</div><div class="day-content"><div class="day-headline">身体与疗效：体重降2kg，针前食欲回升</div></div></div><div class="day-row"><div class="day-date">2026-11-06</div><div class="day-content"><div class="day-headline">随访跟进：体重单位存疑，待空腹复测</div></div></div><div class="day-row"><div class="day-date">2026-11-02</div><div class="day-content"><div class="day-headline">随访跟进：待反馈体重与用药感受</div></div></div><div class="day-row"><div class="day-date">2026-10-30</div><div class="day-content"><div class="day-headline">随访跟进：待反馈余药、体重及腰围</div></div></div><div class="day-row"><div class="day-date">2026-10-07</div><div class="day-content"><div class="day-headline">用药情况：提出减量疑问，记录仍为15mg</div></div></div><div class="day-row"><div class="day-date">2026-09-15</div><div class="day-content"><div class="day-headline">用药情况：更新15mg周方案，共4次</div></div></div><div class="day-row"><div class="day-date">2026-09-14</div><div class="day-content"><div class="day-headline">身体与疗效：体重回升，延迟注射待衔接</div></div></div><div class="day-row"><div class="day-date">2026-09-11</div><div class="day-content"><div class="day-headline">用药情况：拟停针体检，后续用药待评估</div></div></div><div class="day-row"><div class="day-date">2026-08-26</div><div class="day-content"><div class="day-headline">用药情况：续开30mg笔，可用2次</div></div></div><div class="day-row"><div class="day-date">2026-08-11</div><div class="day-content"><div class="day-headline">用药情况：新开30mg笔，可用2次</div></div></div><div class="day-row"><div class="day-date">2026-08-10</div><div class="day-content"><div class="day-headline">用药情况：下一周期维持15mg</div></div></div><div class="day-row"><div class="day-date">2026-08-09</div><div class="day-content"><div class="day-headline">身体与疗效：体重平台，伴入睡困难</div></div></div><div class="day-row"><div class="day-date">2026-08-08</div><div class="day-content"><div class="day-headline">随访跟进：待复测体重后安排续药</div></div></div><div class="day-row"><div class="day-date">2026-08-07</div><div class="day-content"><div class="day-headline">用药情况：已打约4针，仍有未开封药</div></div></div><div class="day-row"><div class="day-date">2026-07-25</div><div class="day-content"><div class="day-headline">身体与疗效：医美术后右脸瘙痒</div></div></div><div class="day-row"><div class="day-date">2026-07-20</div><div class="day-content"><div class="day-headline">随访跟进：满4针后反馈效果</div></div></div><div class="day-row"><div class="day-date">2026-07-15</div><div class="day-content"><div class="day-headline">用药情况：核对15mg周方案及余药</div></div></div><div class="day-row"><div class="day-date">2026-07-09</div><div class="day-content"><div class="day-headline">用药情况：提前注射时间已确认</div></div></div><div class="day-row"><div class="day-date">2026-07-08</div><div class="day-content"><div class="day-headline">用药情况：出行申请提前一天注射</div></div></div><div class="day-row"><div class="day-date">2026-07-01</div><div class="day-content"><div class="day-headline">用药情况：更新每周15mg方案</div></div></div><div class="day-row"><div class="day-date">2026-06-30</div><div class="day-content"><div class="day-headline">身体与疗效：体重降2.3kg，维持15mg</div></div></div><div class="day-row"><div class="day-date">2026-06-29</div><div class="day-content"><div class="day-headline">身体与疗效：食欲抑制良好，伴便秘腹泻</div></div></div></div>
+  </div>
+  
+</div>
+          </div>
+          <div class="domain-empty" id="domainEmpty" style="display:none"><div class="boxicon"></div><span class="empty-text"></span></div>
+          <div class="view" id="view-flow">
+  <div class="flow-card">
+    <div class="flow-head"><button class="ai-btn" id="aiBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>一键总结</button></div>
+    <div class="flow-steps" role="tablist" aria-label="动态类型"><button type="button" class="fstep" role="tab" aria-selected="false" data-activity="首诊评估"><i class="fnode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 11h8M8 15h8"/></svg></i><span>首诊评估</span><small class="activity-node-meta"></small></button><div class="fline" aria-hidden="true"></div><button type="button" class="fstep" role="tab" aria-selected="false" data-activity="下单"><i class="fnode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h2l2 11h10l2-8H7"/><circle cx="10" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg></i><span>下单</span><small class="activity-node-meta"></small></button><div class="fline" aria-hidden="true"></div><button type="button" class="fstep" role="tab" aria-selected="false" data-activity="面诊"><i class="fnode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v6a4 4 0 0 0 8 0V3M6 3h4M14 3h4M12 13v3a4 4 0 0 0 8 0v-3"/><circle cx="20" cy="11" r="2"/></svg></i><span>面诊</span><small class="activity-node-meta"></small></button><div class="fline" aria-hidden="true"></div><button type="button" class="fstep" role="tab" aria-selected="false" data-activity="用药阶段"><i class="fnode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 17 10-10M8 4a5 5 0 0 1 7 0l5 5a5 5 0 0 1-7 7l-5-5a5 5 0 0 1 0-7z"/></svg></i><span>用药阶段</span><small class="activity-node-meta"></small></button><div class="fline" aria-hidden="true"></div><button type="button" class="fstep" role="tab" aria-selected="false" data-activity="随访评估"><i class="fnode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 1-3-6M20 3v5h-5M12 7v5l3 2"/></svg></i><span>随访评估</span><small class="activity-node-meta"></small></button></div>
+    <div class="report-area">
+    <div class="ai-summary" id="aiSummary" hidden><div class="ai-summary-head"><span class="ai-tag">AI 总结</span><span class="ai-time" id="aiTime"></span><button class="copy-btn" id="copyBtn">复制</button></div><div class="ai-text" id="aiText"></div></div>
+    <div class="report-grid"><div class="report-card" id="card-fv" hidden><div class="report-head"><span class="report-stage st-fv">首诊阶段</span><h4>首诊报告</h4><span class="report-date">提交日期 2026-04-12</span><span class="report-src">FV-006</span></div><div class="report-body"><div class="report-meta">女 · 35岁 · 158cm · 62.6kg · BMI 25.1</div><div class="report-interp"><p>你当前体重处于需要管理的范围，尽早调整生活方式有助于避免体重继续上升。</p><p>建议从饮食结构和日常活动入手，建立可持续的管理节奏。</p></div><div class="rsec"><h5>整体建议</h5><p>体重与健康指标之间存在渐进的关系，长期体重偏高会增加血压、血糖、血脂等方面出现异常的风险，尽早管理有助于把主动权留在自己手里。</p><p>你当前的BMI为25.1，结合问卷信息，当前<strong>需要进行体重管理</strong>。你提到最近入睡较难，且睡前使用手机，这可能与体重变化存在一定关联，但尚不能确认具体原因。现阶段的主要任务是在规律作息的基础上，把饮食和活动习惯稳定下来。</p><ul><li>甲状腺囊性结节（ACR TI-RADS 1类）：属于良性表现，建议按体检报告建议定期复查，减重过程中保持正常碘摄入即可。</li><li>左肺散在实性结节，考虑肺内淋巴结或炎性肉芽肿：建议遵医嘱定期随访，减重期间如有咳嗽、胸闷等不适及时就诊。</li><li>多发性子宫浆膜下肌瘤、右卵巢囊性包块：建议妇科随诊复查，减重计划可正常推进。</li><li>窦性心动过缓伴不齐：如无头晕、黑矇等不适，通常不影响日常活动，开始运动前可请医生确认。</li></ul></div><div class="rsec"><h5>饮食建议</h5><p>饮食调整先从结构入手，不需要刻意节食，保持稳定比短期少吃更重要。</p><ul><li>固定三餐时间：规律进餐能减少因长时间空腹引发的过量进食。</li><li>优先保证优质蛋白：每餐搭配鱼、禽、蛋、奶或豆制品，增强饱腹感并减少肌肉流失。</li><li>减少精制主食和含糖饮料：用部分全谷物替代精白米面，饮品优先选择白水或无糖茶。</li><li>晚餐与睡眠留出间隔：睡前2～3小时完成进食，避免因过饱影响入睡。</li></ul></div><div class="rsec"><h5>运动建议</h5><p>运动可以先从容易坚持的日常活动起步，再逐步提升规律性。</p><ul><li>每天安排中等强度有氧：从快走、骑行等低门槛方式开始，逐步养成固定频率。</li><li>减少连续久坐：工作间隙定时起身走动或拉伸，增加日常消耗。</li><li>逐步加入力量训练：每周安排适量抗阻练习，有助于维持肌肉量和基础代谢。</li></ul></div><div class="rsec"><h5>用药建议</h5><p>核心理由是：</p><p><strong>结合你当前的体重管理需求，以及可能存在的睡眠困扰对坚持生活方式调整的影响，经医生评估后引入药物辅助有助于减轻饮食控制压力、提升减重依从性，并与饮食、运动管理并行推进。</strong></p><p>你已有替尔泊肽的使用记录，但本次评估无法确认当前是否仍在用药及具体方案，是否适合继续或调整用药仍需由医生结合完整健康状况和用药禁忌评估决定，不建议自行使用减重药物。</p></div></div></div><div class="report-card" id="card-order" hidden>
+      <div class="report-head"><span class="report-stage st-na">下单</span><h4>订单记录</h4><span class="report-date">提交日期 2026-10-26</span></div>
+      <div class="report-body"><div class="order-item">
+          <div class="order-top"><span class="order-no">订单编号：O20261026000000013</span></div>
+          <div class="order-prod">
+            <div class="prod-thumb">D</div>
+            <div class="prod-info">
+              <div class="prod-line1"><span class="prod-title">【穆峰达】替尔泊肽注射液_体重管理续药套餐</span></div>
+              <div class="prod-line2"><span class="prod-desc">医生线上定制方案 + 替尔泊肽 + 护士线上服务 × 1</span></div>
+              <div class="prod-desc">替尔泊肽 2.4mg/10mL 数量1</div>
+            </div>
+          </div>
+          <div class="order-link-row"><a class="order-link" href="https://mis-dev.distinctclinic.com/healthSubscription/order/detail?id=O2026120300000006" target="_blank" rel="noopener">前往DMS管理订单 →</a></div>
+        </div></div>
+    </div>
+    <div class="report-card" id="card-mz" hidden>
+      <div class="report-head"><span class="report-stage st-na">面诊</span><h4>就诊记录</h4><span class="report-date">就诊日期 2026-04-12</span></div>
+      <div class="report-body">
+        <div class="rsec"><h5>就诊概况</h5>
+          <div class="visit-row"><span>就诊类型</span><b>门诊面诊（就诊号 10874853）</b></div>
+          <div class="visit-row"><span>主诉</span><b>咨询减重和入睡困难；自述睡前使用手机</b></div>
+          <div class="visit-row"><span>目标</span><b>改善精力 · 减重咨询</b></div>
+        </div>
+        <div class="rsec"><h5>体格测量（当日门诊）</h5>
+          <div class="metric-chips"><span class="mchip">身高<b>158 cm</b></span><span class="mchip">体重<b>62.6 kg</b></span><span class="mchip">BMI<b>25.1</b></span><span class="mchip">腰围<b>80 cm</b></span></div>
+        </div>
+        <div class="rsec"><h5>门诊处方</h5>
+          <div class="visit-row"><span>药品</span><b>替尔泊肽注射液（穆峰达，预填充注射笔，2.5MG/剂量）10MG/2.4ML</b></div>
+          <div class="visit-row"><span>用法</span><b>单次 2.5mg · 每周一次（皮下注射）</b></div>
+        </div>
+        <div class="rsec"><h5>体检结论</h5>
+          <ul class="w-list">
+            <li>窦性心动过缓伴不齐：如无头晕、黑矇等不适，通常不影响日常活动，开始运动前可请医生确认。</li>
+            <li>甲状腺双侧叶囊性结节（ACR TI-RADS 1类）：良性表现，按体检建议定期复查，保持正常碘摄入。</li>
+            <li>左肺散在实性结节（考虑肺内淋巴结/炎性肉芽肿）：遵医嘱定期随访。</li>
+            <li>多发性子宫浆膜下肌瘤、右卵巢囊性包块：建议妇科随诊复查，减重计划可正常推进。</li>
+            <li>肝胆胰脾肾、心脏结构功能、颈动脉：未见明显异常。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="report-card" id="card-mo" hidden><div class="report-head"><span class="report-stage st-mo">开始用药阶段</span><h4>月报</h4><span class="report-date">提交日期 2026-06-15</span><span class="report-src">MO-006</span></div><div class="report-body"><div class="report-meta">统计周期 2026-05-19 ~ 2026-06-15（5月报）</div><div class="metric-chips"><span class="mchip">期末体重<b>63 kg</b></span><span class="mchip">腰围<b>84 cm</b></span><span class="mchip">BMI<b>28.4</b></span><span class="mchip">体重记录<b>3 次</b></span></div><div class="rsec"><h5>月度分析</h5><p>2026年6月的体重记录显示，6月7日为65kg，6月15日两次均为63kg；本次提交体重为63kg，腰围84cm。问卷中你反映没有明显不适，平均每周运动1–2次，每天睡眠7–8小时，回顾期间没有饮酒，整体状态还算顺利，但觉得时间不够。这些是并存的感受与行为，不能据此判断体重变化的原因。</p><p>2026年7月可以先集中处理“时间不够”这一项。尝试把运动拆成每次10–15分钟的短时段，优先安排在已有固定节奏的时间点，先保证一周能完成几次，再根据实际感受调整。</p></div><div class="rsec"><h5>下月饮食建议</h5><ul><li>利用周末或空闲时段提前准备几份便于携带的蔬菜和蛋白质食物，减少因时间紧张而随手选择高热量餐食的情况。</li></ul></div><div class="rsec"><h5>下月运动建议</h5><ul><li>将运动拆分为每次10–15分钟的短时段，优先安排在日常已有固定节奏的时间点完成。</li></ul></div></div></div><div class="report-card" id="card-fu" hidden><div class="report-head"><span class="report-stage st-fu">续药评估阶段</span><h4>随访报告</h4><span class="report-date">提交日期 2026-07-15</span><span class="report-src">FU-006</span></div><div class="report-body">
+        <div class="rsec"><p>你的问卷信息会同步给医生和护士，医生会评估并给出下一阶段方案建议。如有疑问或不适，可以咨询护士。</p></div>
+        <div class="rsec"><h5>体重回顾</h5><p>这8周你累计减重3.6kg（5.0%），首月后平均每周约0.5kg，速度正常，下降平稳。食欲下降能维持3-5天，说明药物反应在较平稳的节律上，也便于医生观察用药效果。这8周的每一点进步都离不开你的坚持，医生给的是方向，落实到生活里的是你。</p></div>
+        <div class="rsec"><h5>用药体验</h5><p><span class="ai-mark">本次问卷里你选择了没有不适，身体耐受情况不错。后续如果出现恶心、腹胀等变化，记下出现的时间和持续多久，会同步给医生。<span class="ai-chip"><span class="care-prompt-head"><strong class="care-prompt-title">回应良好耐受，提醒后续反馈</strong><button type="button" class="care-prompt-copy" aria-label="复制回应良好耐受，提醒后续反馈话术">复制</button></span><span class="care-prompt-text">女士您好，看到您这次反馈没有不舒服，目前耐受挺好的呀[玫瑰] 后面如果有新出现的不适，可以随时在群里告诉我们，我们会记录并反馈给医生。</span></span></span></p></div>
+        <div class="rsec"><h5>生活方式</h5><p>你三餐规律、爱吃蔬果，也有规律运动，饮食重点是在这个基础上把蛋白质和主食搭配得更稳：</p>
+          <ul class="w-list">
+            <li><strong>蛋白质吃够：</strong>每餐加一份容易买到的优质蛋白，比如早餐一个水煮蛋或茶叶蛋配无糖豆浆，午晚餐选卤牛腱子、白灼虾或清蒸鱼。</li>
+            <li><strong>主食换一换：</strong>白米饭可以换成杂粮饭或荞麦面，也可以直接用蒸玉米、蒸红薯当主食，饱腹感更久，血糖也更平稳。</li>
+            <li><strong>点外卖有技巧：</strong>备注少油少盐、优先蒸煮档口、主食减半、汤底选清汤，蔬菜不够就加一份凉拌黄瓜或白灼西兰花。</li>
+            <li><strong>运动配合蛋白：</strong><span class="ai-mark">你每周规律运动3次以上<span class="ai-chip"><span class="care-prompt-head"><strong class="care-prompt-title">跟进运动计划，给予鼓励</strong><button type="button" class="care-prompt-copy" aria-label="复制跟进运动计划，给予鼓励话术">复制</button></span><span class="care-prompt-text">女士您好，看到您这段时间每周都有运动，保持得挺好的呀[玫瑰] 您最近主要做什么运动，每次大概多久呢？有没有觉得不舒服或者不太好坚持的地方？有的话也可以在群里反馈，我们一起看看怎么安排。</span></span></span>，运动后一餐把蛋白质留足，比如鸡胸肉、豆腐或鸡蛋，帮助保住肌肉。</li>
+          </ul>
+        </div>
+      </div></div></div>
+          
+          
+          
+  </div>
+  
+</div>
+        </div>
+
+    <!-- 其余页签占位 -->
+    <section id="p-detail" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+    <section id="p-3" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+    <section id="p-4" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+    <section id="p-5" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+    <section id="p-6" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+    <section id="p-7" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+    <section id="p-8" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+    <section id="p-9" class="panel"><div class="empty" style="padding:120px 0">暂无内容</div></section>
+
+  </div>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图片相册"><div class="lb-image-viewport" tabindex="0" aria-label="完整报告预览"><img alt="预览"></div><button type="button" class="lb-zoom-out" aria-label="缩小图片" title="缩小图片"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5 5M7 10h6"/></svg></button><div class="lb-cap" id="lbCap"></div><nav class="lb-navigation" aria-label="图片翻页"><button type="button" class="lb-btn lb-prev" aria-label="上一张">← 上一张</button><span class="lb-count" id="lbCount" aria-live="polite"></span><button type="button" class="lb-btn lb-next" aria-label="下一张">下一张 →</button></nav></div>
 <script>
-const $=s=>document.querySelector(s);
-const tabs=['就诊问卷','生长曲线','知情同意书','PEF曲线','皮肤点刺报告','ASCVD及五高数据管理','出生信息','症状评分表','检验检查报告','智能画像'];
-$('.tabs').innerHTML=tabs.map(t=>`<button class="tab ${t==='智能画像'?'active':''}">${t}</button>`).join('');
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('#followupView').classList.toggle('hidden',b.textContent!=='智能画像');$('#otherView').classList.toggle('hidden',b.textContent==='智能画像');$('#otherView').textContent=b.textContent+' · 文件未提供对应数据';});
-$('#copy').onclick=()=>navigator.clipboard.writeText('MRM13918').catch(()=>{});
-const notify=()=>{const t=$('.toast');t.textContent='本地导入预览，未连接业务系统';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
-document.querySelectorAll('[data-notice],[data-edit],#moreInfo').forEach(b=>b.onclick=notify);
-
-// 底部滚动条与文档横向位置同步。
-const pageScrollBar=document.querySelector('.page-horizontal-scroll');
-const pageScrollSpace=pageScrollBar.firstElementChild;
-function updatePageScrollBar(){
- pageScrollSpace.style.width=document.documentElement.scrollWidth+'px';
- pageScrollBar.scrollLeft=window.scrollX;
- pageScrollBar.hidden=document.documentElement.scrollWidth<=document.documentElement.clientWidth;
+// 顶层页签切换
+const mtabs=document.querySelectorAll('#mainTabs [data-panel]');
+mtabs.forEach(t=>t.addEventListener('click',()=>{
+  mtabs.forEach(x=>x.classList.toggle('active',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.panel));
+}));
+// 二级页签（仅切换选中态）
+const stabs=document.querySelectorAll('#subTabs span');
+stabs.forEach(t=>t.addEventListener('click',()=>stabs.forEach(x=>x.classList.toggle('active',x===t))));
+// 健康订阅信息 · 工具栏切换
+const tools=document.querySelectorAll('#toolBar .tool-item');
+const viewMap={'用户线上信息':'view-online','用户动态追踪':'view-flow'};
+tools.forEach(t=>t.addEventListener('click',()=>{
+  tools.forEach(x=>x.classList.toggle('active',x===t));
+  document.querySelectorAll('#p-new .view').forEach(v=>v.classList.toggle('active',v.id===viewMap[t.textContent.trim()]));
+  applyDomain();
+}));
+// 业务领域 · 圆形分类切换（线上信息数据仅挂在 全部/减重 下）
+const DOMAIN_DATA=new Set(['全部','减重']);
+let curDomain='全部';
+function applyDomain(){
+  const has=DOMAIN_DATA.has(curDomain);
+  document.getElementById('onlineData').style.display=has?'':'none';
+  const de=document.getElementById('domainEmpty');
+  de.style.display=has?'none':'flex';
+  if(!has)de.querySelector('.empty-text').textContent=`「${curDomain}」业务领域下暂无线上信息`;
+  const fc=document.querySelector('#view-flow .flow-card');
+  if(fc) fc.hidden=has?false:true;
 }
-pageScrollBar.addEventListener('scroll',()=>{if(Math.abs(window.scrollX-pageScrollBar.scrollLeft)>1)window.scrollTo(pageScrollBar.scrollLeft,window.scrollY)},{passive:true});
-window.addEventListener('scroll',()=>{if(Math.abs(pageScrollBar.scrollLeft-window.scrollX)>1)pageScrollBar.scrollLeft=window.scrollX},{passive:true});
-window.addEventListener('resize',updatePageScrollBar);
-new ResizeObserver(updatePageScrollBar).observe(document.body);
-updatePageScrollBar();
+const domains=document.querySelectorAll('#domainList .domain-item');
+domains.forEach(d=>d.addEventListener('click',()=>{
+  domains.forEach(x=>x.classList.toggle('active',x===d));
+  curDomain=d.textContent.trim();
+  applyDomain();
+}));
+// 水印
 
-// 在独立纵向滚动栏内，横向手势仍控制整页；轨迹图自身保留横向浏览。
-document.querySelectorAll('.followup-pane').forEach(pane=>{
- pane.addEventListener('wheel',event=>{
-  const horizontal=event.shiftKey? (event.deltaX||event.deltaY):event.deltaX;
-  if(!horizontal||(!event.shiftKey&&Math.abs(event.deltaX)<=Math.abs(event.deltaY)))return;
-  const local=event.target.closest('.trajectory-scroll,.archive-table-wrap');
-  if(local&&local.scrollWidth>local.clientWidth+1){
-   const canScroll=horizontal>0?local.scrollLeft+local.clientWidth<local.scrollWidth-1:local.scrollLeft>1;
-   if(canScroll)return;
-  }
-  const multiplier=event.deltaMode===1?16:event.deltaMode===2?window.innerWidth:1;
-  window.scrollBy({left:horizontal*multiplier,top:0,behavior:'instant'});
-  event.preventDefault();
- },{passive:false});
+const wm=document.getElementById('wm');
+for(let i=0;i<25;i++){const s=document.createElement('span');s.textContent='xueer雪尔的桌面文件夹2026-12-07 14:11:29';wm.appendChild(s);}
+// 附件/图片灯箱预览
+const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+// 点击任一提亮文字 全部切入点一起出现/消失
+async function copyCarePrompt(button){
+ const text=button.closest('.ai-chip').querySelector('.care-prompt-text').textContent;
+ try{
+  if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);
+  else throw new Error('use local fallback');
+ }catch{
+  const area=document.createElement('textarea');area.value=text;area.style.cssText='position:fixed;left:-9999px;top:0';document.body.append(area);area.select();
+  const copied=document.execCommand('copy');area.remove();if(!copied){button.textContent='请手动复制';return;}
+ }
+ button.textContent='已复制';setTimeout(()=>button.textContent='复制',1500);
+}
+document.addEventListener('click',event=>{
+ const copy=event.target.closest('.care-prompt-copy');if(copy){event.preventDefault();event.stopPropagation();copyCarePrompt(copy);return;}
+ if(event.target.closest('.ai-chip'))return;
+ const mark=event.target.closest('.ai-mark');if(!mark)return;
+ const open=!mark.classList.contains('open');
+ document.querySelectorAll('.ai-mark.open').forEach(item=>item.classList.remove('open'));
+ mark.classList.toggle('open',open);
 });
+const REPORT_IMG='data:image/png;base64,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';
+// 相册查看器
+let abList=[],abIdx=0;
+let albumZoom=1;
+function applyAlbumZoom(){lbImg.style.width=(Math.min(lbImg.naturalWidth||window.innerWidth-100,window.innerWidth-100)*albumZoom)+'px';lbImg.style.maxWidth=albumZoom>1?'none':'100%';}
+lbImg.addEventListener('load',applyAlbumZoom);
+lbImg.addEventListener('click',event=>{event.stopPropagation();albumZoom=Math.min(3,albumZoom+.25);applyAlbumZoom();});
+lb.querySelector('.lb-zoom-out').addEventListener('click',event=>{event.stopPropagation();albumZoom=Math.max(.25,albumZoom-.25);applyAlbumZoom();});
+function abShow(){
+ const it=abList[abIdx];if(!it)return;
+ lbImg.src=it.src;lbCount.textContent=(abIdx+1)+' / '+abList.length;lbCap.textContent=it.name+(it.time?' · '+it.time:'');lb.style.display='flex';
+ const previous=lb.querySelector('.lb-prev'),next=lb.querySelector('.lb-next');
+ previous.disabled=abIdx===0;next.disabled=abIdx===abList.length-1;
+ previous.setAttribute('aria-disabled',String(previous.disabled));next.setAttribute('aria-disabled',String(next.disabled));
+ albumZoom=1;applyAlbumZoom();lb.scrollTop=0;lb.scrollLeft=0;
+}
+function abOpen(list,idx=0){abList=list;abIdx=idx;abShow();}
+function openFigureAlbum(figure){
+ const figures=[...figure.closest('.att-grid').querySelectorAll('.att-item')];
+ const list=figures.map(item=>({src:item.querySelector('img').src,name:item.querySelector('.att-name')?.textContent||'附件',time:item.querySelector('.att-time')?.textContent||''}));
+ abOpen(list,figures.indexOf(figure));
+}
 
-// Local report originals are kept separate from extracted clinical results.
-const reportDialog=document.querySelector('#originalReportDialog');
-const reportInput=document.querySelector('#originalReportInput');
-const reportItems=document.querySelector('#originalReportItems');
-const reportPreview=document.querySelector('#originalReportPreview');
-const reportFiles=[];let activeReport=-1;
-function renderReportList(){
- reportItems.replaceChildren();
- if(!reportFiles.length){const empty=document.createElement('div');empty.className='report-list-empty';empty.textContent='暂无报告';reportItems.append(empty);}
- reportFiles.forEach((report,index)=>{
-  const button=document.createElement('button');button.type='button';button.className='original-report-item'+(index===activeReport?' active':'');
-  const name=document.createElement('span');name.textContent=report.file.name;
-  const meta=document.createElement('small');meta.textContent=(report.pdf?'PDF':'图片')+' · '+(report.file.size/1024/1024>=1?(report.file.size/1024/1024).toFixed(1)+' MB':Math.max(1,Math.round(report.file.size/1024))+' KB');
-  button.append(name,meta);button.onclick=()=>showOriginalReport(index);reportItems.append(button);
+document.querySelectorAll('.att-item').forEach(figure=>figure.addEventListener('click',event=>{
+ event.stopPropagation();
+ const img=figure.querySelector('img');if(!img)return;
+ openFigureAlbum(figure);
+}));
+document.querySelectorAll('.attach-link').forEach(el=>el.addEventListener('click',()=>{
+  abOpen([{src:REPORT_IMG,name:'血糖监测报告单（模拟）',time:'2026-12-08 09:32'}]);
+}));
+function moveAlbum(direction){const target=abIdx+direction;if(target<0||target>=abList.length)return;abIdx=target;abShow();}
+const albumPrev=lb.querySelector('.lb-prev'),albumNext=lb.querySelector('.lb-next');
+albumPrev.type='button';albumNext.type='button';
+albumPrev.setAttribute('aria-label','上一张');albumNext.setAttribute('aria-label','下一张');
+albumPrev.onclick=event=>{event.preventDefault();event.stopPropagation();moveAlbum(-1);};
+albumNext.onclick=event=>{event.preventDefault();event.stopPropagation();moveAlbum(1);};
+lb.addEventListener('click',event=>{if(event.target.closest('img,button,.lb-navigation'))return;lb.style.display='none';});
+document.addEventListener('keydown',e=>{
+  if(lb.style.display!=='flex')return;
+  if(e.key==='ArrowLeft'){e.preventDefault();moveAlbum(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();moveAlbum(1);}
+  else if(e.key==='Escape')lb.style.display='none';
+});
+// 固定事件分类；提交记录只进入对应分类，不增加阶段节点。
+const ACTIVITY_GROUPS=[
+ {label:'首诊评估',card:'card-fv'},
+ {label:'下单',card:'card-order'},
+ {label:'面诊',card:'card-mz'},
+ {label:'用药阶段',card:'card-mo'},
+ {label:'随访评估',card:'card-fu'}
+];
+const activityGrid=document.querySelector('#view-flow .report-grid');
+const activityPanels=new Map();
+const activityRecords=new Map();
+const activitySummary=document.getElementById('aiSummary');
+// 历史示例复用原有报告版式，不将问卷摘要转换成报告。
+const DEMO_HISTORY={
+ '面诊':[{date:'2026-03-12',code:'DEMO-VISIT-001'}],
+ '下单':[{date:'2026-09-15',code:'DEMO-ORDER-002'},{date:'2026-08-11',code:'DEMO-ORDER-001'}],
+ '用药阶段':[{date:'2026-05-15',code:'DEMO-MO-002'},{date:'2026-04-30',code:'DEMO-MO-001'}],
+ '随访评估':[{date:'2026-12-11 09:30',code:''},{date:'2026-06-15',code:'DEMO-FU-002'},{date:'2026-05-15',code:'DEMO-FU-001'}]
+};
+function createHistoricalReport(existing,entry){
+ const card=existing.cloneNode(true);card.removeAttribute('id');card.hidden=false;card.dataset.simulated='true';
+ const date=card.querySelector('.report-date');if(date)date.textContent=(existing.id==='card-mz'?'就诊日期 ':'提交日期 ')+entry.date;
+ const code=card.querySelector('.report-src');if(code){if(entry.code)code.textContent=entry.code;else code.remove();}
+ const order=card.querySelector('.order-no');if(order)order.textContent='订单编号：'+entry.code;
+ card.querySelectorAll('.order-link').forEach(link=>{link.removeAttribute('href');link.removeAttribute('target');link.textContent='模拟历史订单';link.style.cursor='default';});
+ const month=entry.date.slice(5,7).replace(/^0/,'');
+ const meta=card.querySelector('.report-meta');if(meta&&meta.textContent.includes('统计周期'))meta.textContent='统计周期：截至 '+entry.date;
+ // 清除复制报告中的旧月份，保留原报告章节及正文排版。
+ if(existing.id==='card-mo')card.querySelectorAll('.rsec p').forEach(paragraph=>{paragraph.innerHTML=paragraph.innerHTML.replace(/2026年6月/g,'2026年'+month+'月').replace(/2026年7月/g,'下一周期').replace(/6月7日/g,month+'月7日').replace(/6月15日/g,month+'月15日');});
+ return {date:entry.date,title:card.querySelector('h4').textContent,element:card};
+}
+let latestActivity=null;
+const viewedActivityKeys=new Set();
+// 演示模式：已读状态仅保留在本次打开期间，刷新后重新提示。
+function activityRecordKey(label,record){return label+'|'+record.date;}
+function refreshLatestActivity(){
+ latestActivity=null;
+ activityRecords.forEach((records,label)=>{if(records.length&&(!latestActivity||records[0].date>latestActivity.record.date))latestActivity={label,record:records[0]};});
+ document.querySelectorAll('#view-flow .activity-record-label').forEach(badge=>badge.hidden=true);
+ document.querySelectorAll('.flow-steps .fstep').forEach(node=>{node.classList.remove('has-unread-activity');node.removeAttribute('title');});
+ if(!latestActivity)return;
+ const panel=activityPanels.get(latestActivity.label);panel.querySelector('.activity-latest .activity-record-label').hidden=false;
+ const node=[...document.querySelectorAll('.flow-steps .fstep')].find(node=>node.dataset.activity===latestActivity.label);
+ if(!viewedActivityKeys.has(activityRecordKey(latestActivity.label,latestActivity.record))){node.classList.add('has-unread-activity');node.title='有最新动态，点击查看';}
+}
+function renderActivityGroup(label){
+ const records=activityRecords.get(label);records.sort((a,b)=>b.date.localeCompare(a.date));
+ let panel=activityPanels.get(label);
+ if(!panel){panel=document.createElement('section');panel.className='activity-stage-panel';panel.hidden=true;panel.setAttribute('aria-label',label+'动态记录');activityGrid.append(panel);activityPanels.set(label,panel);}
+ panel.replaceChildren();
+ const header=document.createElement('div');header.className='activity-stage-heading';const heading=document.createElement('strong');heading.textContent=label;header.append(heading);panel.append(header);
+ const latest=document.createElement('div');latest.className='activity-latest';
+ const badge=document.createElement('span');badge.className='activity-record-label';badge.textContent='最新提交';badge.hidden=true;
+ // 标记紧邻具体报告，仅全局最新一条显示。
+ records.forEach(record=>record.element.querySelectorAll('.activity-record-label').forEach(label=>label.remove()));
+ records[0].element.querySelector('.report-head').append(badge);latest.append(records[0].element);panel.append(latest);
+ if(records.length>1){
+  const history=document.createElement('details');history.className='activity-history';const summary=document.createElement('summary');summary.textContent='历史记录（'+(records.length-1)+'）';history.append(summary);
+  records.slice(1).forEach(record=>{
+ record.element.querySelectorAll('.ai-mark').forEach(mark=>{mark.querySelectorAll('.ai-chip').forEach(chip=>chip.remove());mark.replaceWith(...mark.childNodes);});
+ const detail=document.createElement('details');detail.className='activity-history-record';const line=document.createElement('summary');line.textContent=record.date+' · '+record.title;detail.append(line,record.element);history.append(detail);});panel.append(history);
+ }
+ const node=[...document.querySelectorAll('.flow-steps .fstep')].find(node=>node.dataset.activity===label);node.querySelector('.activity-node-meta').textContent=records[0].date;
+}
+function buildActivityGroups(){
+ ACTIVITY_GROUPS.forEach(group=>{
+  const existing=document.getElementById(group.card);const date=existing.querySelector('.report-date')?.textContent.match(/\d{4}-\d{2}-\d{2}/)?.[0]||'';
+  existing.hidden=false;const records=[{date,title:existing.querySelector('h4').textContent,element:existing}];
+  (DEMO_HISTORY[group.label]||[]).forEach(entry=>records.push(createHistoricalReport(existing,entry)));
+  activityRecords.set(group.label,records);renderActivityGroup(group.label);
  });
- document.querySelector('#originalReportCount').textContent=reportFiles.length?'（'+reportFiles.length+'）':'';
+ refreshLatestActivity();
 }
-function showOriginalReport(index){
- const report=reportFiles[index];if(!report)return;activeReport=index;renderReportList();reportPreview.replaceChildren();
- document.querySelector('#originalReportName').textContent=report.file.name;
- const download=document.querySelector('#downloadOriginalReport');download.classList.remove('hidden');download.href=report.url;download.download=report.file.name;
- if(report.pdf){const frame=document.createElement('iframe');frame.title=report.file.name;frame.src=report.url;reportPreview.append(frame);}
- else{const image=document.createElement('img');image.src=report.url;image.alt=report.file.name;image.title='点击放大／缩小';image.onclick=()=>image.classList.toggle('full-size');reportPreview.append(image);}
+function selectActivity(label,markRead=true){
+ activitySummary.hidden=label!=='一键总结';activityGrid.hidden=label==='一键总结';
+ activityPanels.forEach((panel,key)=>panel.hidden=key!==label);
+ document.querySelectorAll('.flow-steps .fstep').forEach(node=>{const selected=node.dataset.activity===label;node.classList.toggle('active',selected);node.setAttribute('aria-selected',String(selected));});
+ if(markRead&&latestActivity?.label===label){viewedActivityKeys.add(activityRecordKey(label,latestActivity.record));refreshLatestActivity();}
+ if(label!=='一键总结')activityGrid.scrollTop=0;
 }
-document.querySelector('#openOriginalReports').onclick=()=>{renderReportList();reportDialog.showModal();};
-document.querySelector('#closeOriginalReports').onclick=()=>reportDialog.close();
-document.querySelector('#addOriginalReports').onclick=()=>reportInput.click();
-reportInput.addEventListener('change',()=>{
- const added=[];
- for(const file of reportInput.files){const pdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);if(!pdf&&!file.type.startsWith('image/'))continue;reportFiles.push({file,pdf,url:URL.createObjectURL(file)});added.push(reportFiles.length-1);}
- if(added.length)showOriginalReport(added[0]);renderReportList();reportInput.value='';
+// 新动态按类型加入，重新计算全局最新标记，不新增阶段节点。
+function appendActivityRecord(label,record){
+ if(!activityRecords.has(label)||!record.date||!record.element)return;
+ activityRecords.get(label).push(record);renderActivityGroup(label);refreshLatestActivity();
+}
+buildActivityGroups();
+document.querySelectorAll('.flow-steps .fstep').forEach(node=>node.addEventListener('click',()=>selectActivity(node.dataset.activity)));
+selectActivity(latestActivity?.label||'随访评估',false);
+
+// 一键总结
+const aiBtn=document.getElementById('aiBtn'),aiSum=document.getElementById('aiSummary'),aiText=document.getElementById('aiText'),aiTime=document.getElementById('aiTime');
+const AI_TEXT=`群公告
+--女士，您好，期待陪您踏上科学的减重旅程
+
+本群服务周期：2026年03月05日-2026年12月18日
+本群服务范围：解答药物疑问
+
+本次使用的药物：替尔泊肽
+档案号：HZ026963
+
+3月5日开药2支
+总剂量：40mg+10mg
+每次用药剂量：12.5mg
+
+3月28日开药2支
+总剂量：30mg+30mg
+每次用药剂量：15mg
+
+5月4日开30mg一支，5月20日开30mg一支，两支分开下单是因为中间外出无法带药，所以2支药属于同一个用药方案，也就是：
+总剂量：30mg+30mg
+每次用药剂量：15mg
+
+5月31日开药2支：
+总剂量：30mg+30mg
+每次用药剂量：15mg
+
+7月1日开药2支,期间女士外出有1支没有开封的忘记带了，所以7月15日开了1支，也就是：
+总剂量：30mg+30mg
+每次用药剂量：15mg
+（7月31日，8月7日打完了7月1日开出来的1支7.5mg的药物）
+
+8月11日、8月26日、9月15日开药1支：
+总剂量：30mg
+每次用药剂量：15mg
+
+10月7日开药2支：
+总剂量：60mg
+每次用药剂量：15mg
+
+11月10日开药1支：
+总剂量：30mg
+每次用药剂量：15mg
+可用次数：2
+
+用药频率：7天1次`;
+aiText.textContent=AI_TEXT;
+// 复制总结全文
+document.getElementById('copyBtn').addEventListener('click',e=>{
+  const done=()=>{e.target.textContent='已复制 ✓';setTimeout(()=>e.target.textContent='复制',1200);};
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=AI_TEXT;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(AI_TEXT).then(done).catch(fallback);}else fallback();
 });
-window.addEventListener('beforeunload',()=>reportFiles.forEach(report=>URL.revokeObjectURL(report.url)));
-renderReportList();
-</script></body>
+aiBtn.addEventListener('click',()=>{
+  if(aiBtn.disabled)return;
+  aiBtn.disabled=true;
+  const old=aiBtn.innerHTML;
+  aiBtn.innerHTML='AI 正在生成…';
+  setTimeout(()=>{
+    aiText.textContent=AI_TEXT;
+    aiTime.textContent='生成时间 '+new Date().toLocaleString('zh-CN',{hour12:false});
+    aiBtn.disabled=false;
+    aiBtn.innerHTML=old;
+    selectActivity('一键总结');
+    aiSum.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },900);
+});
+
+// 检查检验报告在原卡片行内横向延伸，不改变行高。
+const reportCategory=[...document.querySelectorAll('.att-cat')].find(cat=>cat.querySelector('.att-cat-title span')?.textContent.trim()==='检查检验报告');
+if(reportCategory){
+ const categories=reportCategory.parentElement;
+ const reportGrid=reportCategory.querySelector('.att-grid');
+ const originalReportFigures=[...reportGrid.querySelectorAll('.att-item')];
+ for(let i=0;i<9;i++){
+  const figure=originalReportFigures[i%originalReportFigures.length].cloneNode(true);
+  figure.classList.add('report-placeholder');
+  const name=figure.querySelector('.att-name');if(name)name.textContent='检查报告占位 '+(i+4);
+  figure.querySelector('img').alt='检查报告占位 '+(i+4);
+  figure.addEventListener('click',event=>{event.stopPropagation();openFigureAlbum(figure);});
+  reportGrid.append(figure);
+ }
+ reportCategory.querySelector('.att-count-chip').textContent=reportGrid.querySelectorAll('.att-item').length+'张';
+ const attachmentTotal=document.querySelector('#attCard .w-count');if(attachmentTotal)attachmentTotal.textContent='共 '+document.querySelectorAll('#attCard .att-item').length+' 个';
+
+ reportCategory.classList.add('report-category');reportCategory.tabIndex=0;reportCategory.setAttribute('aria-expanded','false');
+ const close=document.createElement('button');close.type='button';close.className='report-category-close';close.innerHTML='<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12 4L6 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';close.setAttribute('aria-label','返回附件分类');close.title='返回上级';reportCategory.querySelector('.att-cat-title').prepend(close);
+ function expandReportCategory(){
+ if(categories.classList.contains('report-category-open'))return;
+ const thumbWidth=originalReportFigures[0].getBoundingClientRect().width;
+ reportCategory.querySelectorAll('.att-item').forEach(item=>item.style.setProperty('--original-thumb-width',thumbWidth+'px'));
+ categories.style.setProperty('--category-row-height',(categories.getBoundingClientRect().height+14)+'px');categories.classList.add('report-category-open');reportCategory.setAttribute('aria-expanded','true');
+}
+ function collapseReportCategory(){categories.classList.remove('report-category-open');categories.style.removeProperty('--category-row-height');reportCategory.setAttribute('aria-expanded','false');}
+ reportCategory.addEventListener('click',expandReportCategory);
+ reportCategory.addEventListener('keydown',event=>{if(event.target!==reportCategory)return;if(event.key==='Enter'||event.key===' '){event.preventDefault();expandReportCategory();}if(event.key==='Escape')collapseReportCategory();});
+ close.addEventListener('click',event=>{event.stopPropagation();collapseReportCategory();});
+}
+
+// 彩色标签筛选，表头保持普通单行排版。
+const questionnaireTagGroup=document.querySelector('.questionnaire-type-tags');
+const questionnaireTable=questionnaireTagGroup.closest('.w-card').querySelector('.w-table');
+questionnaireTable.classList.add('questionnaire-filter-table');
+questionnaireTable.closest('.w-card').classList.add('questionnaire-info-card');
+const questionnaireRows=[...questionnaireTable.querySelectorAll('tbody tr')];
+const selectedQuestionnaireTypes=new Set();
+let questionnaireAllExplicit=false;
+const allQuestionnaireTypes=['首诊','随访','月报'];
+function renderQuestionnaireFilter(){
+ const showAll=selectedQuestionnaireTypes.size===0||selectedQuestionnaireTypes.size===allQuestionnaireTypes.length;
+ let visible=0;
+ questionnaireRows.forEach(row=>{const type=row.querySelector('.q-tag')?.textContent.trim();const match=showAll||selectedQuestionnaireTypes.has(type);row.hidden=!match;if(match)visible++;});
+ questionnaireTagGroup.querySelectorAll('button').forEach(button=>{
+  const type=button.dataset.questionnaireType;
+  const selected=type==='全部'?questionnaireAllExplicit:selectedQuestionnaireTypes.has(type);
+  button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));
+ });
+ questionnaireTable.closest('.w-card').querySelector('.w-count').textContent='共 '+visible+' 条';
+}
+function toggleQuestionnaireType(type){
+ if(type==='全部'){selectedQuestionnaireTypes.clear();questionnaireAllExplicit=!questionnaireAllExplicit;}
+ else{questionnaireAllExplicit=false;if(selectedQuestionnaireTypes.has(type))selectedQuestionnaireTypes.delete(type);else selectedQuestionnaireTypes.add(type);}
+ renderQuestionnaireFilter();
+}
+questionnaireTagGroup.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>toggleQuestionnaireType(button.dataset.questionnaireType)));
+renderQuestionnaireFilter();
+
+const questionnaireFilterToggle=document.getElementById('questionnaireFilterToggle');
+const questionnaireFilterMenu=document.getElementById('questionnaireFilterMenu');
+function setQuestionnaireFilterOpen(open){questionnaireFilterMenu.hidden=!open;questionnaireFilterToggle.setAttribute('aria-expanded',String(open));}
+questionnaireFilterToggle.addEventListener('click',event=>{event.stopPropagation();setQuestionnaireFilterOpen(questionnaireFilterMenu.hidden);});
+document.addEventListener('click',event=>{if(!event.target.closest('.questionnaire-type-heading-inner'))setQuestionnaireFilterOpen(false);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!questionnaireFilterMenu.hidden){setQuestionnaireFilterOpen(false);questionnaireFilterToggle.focus();}});
+questionnaireFilterMenu.addEventListener('click',()=>questionnaireFilterToggle.classList.toggle('has-selection',selectedQuestionnaireTypes.size>0||questionnaireAllExplicit));
+</script>
+</body>
 </html>
