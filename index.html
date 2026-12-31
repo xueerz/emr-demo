@@ -742,7 +742,7 @@ domains.forEach(d=>d.addEventListener('click',()=>{
 // 水印
 
 const wm=document.getElementById('wm');
-for(let i=0;i<25;i++){const s=document.createElement('span');s.textContent='雪尔的文件夹演示页面';wm.appendChild(s);}
+for(let i=0;i<25;i++){const s=document.createElement('span');s.textContent='演示页面';wm.appendChild(s);}
 // 附件/图片灯箱预览
 const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
 // 点击任一提亮文字 全部切入点一起出现/消失
@@ -1420,8 +1420,11 @@ function renderPrescriptions(user){
   const p=n=>String(n).padStart(2,'0');
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
  }
+ function formatHistorySummary(text){
+  return String(text||'').replace(/\s*(慢性病方面：|用药方面：|安全与禁忌方面：)/g,'\n$1').trim();
+ }
  function renderHistory(user){
-  document.getElementById('historyEmrText').textContent=user.historyText?.emr||'暂无 EMR 记录';
+  document.getElementById('historyEmrText').textContent=formatHistorySummary(user.historyText?.emr||'暂无 EMR 记录');
  }
  function renderIdentity(id,user){
   document.title='病人详细资料-'+id;document.querySelector('.pagebar .t').textContent='病人详细资料-'+id;
